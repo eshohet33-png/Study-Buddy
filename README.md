@@ -31,3 +31,8 @@ Run `supabase-setup.sql` in the Supabase SQL Editor. The script creates/updates 
 - The timer's pause control pauses the countdown; the timer UI currently uses the same button to resume only after restarting the session. This needs a follow-up polish pass.
 
 These are explicit remaining tasks, not features that should be assumed complete.
+
+
+## Recent updates
+- Learning Games now show a round-results screen with score out of 5, percentage, and coin reward.
+- Added four premium scenic wallpapers: Mountain Sunrise (180 coins), Alpine Lake (220), Enchanted Forest (250), and Desert Dunes (200).
