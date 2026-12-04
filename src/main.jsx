@@ -23,37 +23,161 @@ Object.keys(extraBossSets).forEach(topic=>bossSets[topic].push(...extraBossSets[
 
 const extraQuizSets = {
   Math: {
-    easy:[['What is 6 + 7?','13',['12','13','14','15']],['What is 5 × 4?','20',['15','20','25','30']],['Which number is even?','18',['11','15','18','21']],['What is half of 30?','15',['10','12','15','20']],['How many sides does a triangle have?','3',['2','3','4','5']],['What is 100 - 36?','64',['54','64','66','74'] ],['What is 9 × 3?','27',['18','24','27','36']],['Which fraction is one half?','1/2',['1/3','1/4','1/2','2/3'] ]
-  },
-  middle:[['What is 18 × 7?','126',['116','126','136','146']],['What is 3/5 as a decimal?','0.6',['0.3','0.5','0.6','0.8']],['Solve: 4x = 36.','9',['8','9','10','12']],['What is the area of a 9 by 6 rectangle?','54',['45','48','54','60']],['What is 15% of 60?','9',['6','8','9','12']],['What is the mean of 4, 8, and 12?','8',['6','8','10','12']],['What is 2³ + 5?','13',['11','12','13','15']],['Which is equivalent to 0.25?','1/4',['1/2','1/3','1/4','3/4'] ]
-  },
-  advanced:[['Solve: 3(2x - 4) = 24.','6',['4','5','6','8']],['What is the slope between (2,3) and (4,7)?','2',['1','2','3','4']],['What is the value of √196?','14',['12','13','14','16']],['Factor x² - 9.','(x - 3)(x + 3)',['(x - 9)(x + 1)','(x - 3)(x + 3)','(x - 3)²','(x + 9)(x - 1)']],['What is 2/3 ÷ 4/5?','5/6',['8/15','5/6','6/5','3/10']],['If f(x)=2x², what is f(3)?','18',['12','15','18','21']],['What is the sum of the interior angles of a pentagon?','540°',['360°','450°','540°','720°']],['Solve: x² = 121, where x is positive.','11',['9','10','11','12'] ]
+    easy: [
+      ['What is 6 + 7?', '13', ['12', '13', '14', '15']],
+      ['What is 5 × 4?', '20', ['15', '20', '25', '30']],
+      ['Which number is even?', '18', ['11', '15', '18', '21']],
+      ['What is half of 30?', '15', ['10', '12', '15', '20']],
+      ['How many sides does a triangle have?', '3', ['2', '3', '4', '5']],
+      ['What is 100 - 36?', '64', ['54', '64', '66', '74']],
+      ['What is 9 × 3?', '27', ['18', '24', '27', '36']],
+      ['Which fraction means one half?', '1/2', ['1/3', '1/4', '1/2', '2/3']],
+      ['What is 42 ÷ 6?', '7', ['6', '7', '8', '9']],
+      ['How many minutes are in half an hour?', '30', ['15', '20', '30', '45']]
+    ],
+    middle: [
+      ['What is 18 × 7?', '126', ['116', '126', '136', '146']],
+      ['What is 3/5 as a decimal?', '0.6', ['0.3', '0.5', '0.6', '0.8']],
+      ['Solve: 4x = 36.', '9', ['8', '9', '10', '12']],
+      ['What is the area of a 9 by 6 rectangle?', '54', ['45', '48', '54', '60']],
+      ['What is 15% of 60?', '9', ['6', '8', '9', '12']],
+      ['What is the mean of 4, 8, and 12?', '8', ['6', '8', '10', '12']],
+      ['What is 2³ + 5?', '13', ['11', '12', '13', '15']],
+      ['Which fraction is equivalent to 0.25?', '1/4', ['1/2', '1/3', '1/4', '3/4']],
+      ['What is the perimeter of a 7 by 4 rectangle?', '22', ['18', '20', '22', '28']],
+      ['What is 3.6 × 10?', '36', ['3.6', '16', '36', '360']]
+    ],
+    advanced: [
+      ['Solve: 3(2x - 4) = 24.', '6', ['4', '5', '6', '8']],
+      ['What is the slope between (2, 3) and (4, 7)?', '2', ['1', '2', '3', '4']],
+      ['What is the value of √196?', '14', ['12', '13', '14', '16']],
+      ['Factor x² - 9.', '(x - 3)(x + 3)', ['(x - 9)(x + 1)', '(x - 3)(x + 3)', '(x - 3)²', '(x + 9)(x - 1)']],
+      ['What is 2/3 ÷ 4/5?', '5/6', ['8/15', '5/6', '6/5', '3/10']],
+      ['If f(x) = 2x², what is f(3)?', '18', ['12', '15', '18', '21']],
+      ['What is the sum of the interior angles of a pentagon?', '540°', ['360°', '450°', '540°', '720°']],
+      ['Solve: x² = 121, where x is positive.', '11', ['9', '10', '11', '12']],
+      ['What is the discriminant of x² - 5x + 6 = 0?', '1', ['-1', '0', '1', '5']],
+      ['What is the derivative of 3x²?', '6x', ['3x', '5x', '6x', '6x²']]
+    ]
   },
   Trivia: {
-    easy:[['Which animal is the tallest?','Giraffe',['Elephant','Giraffe','Horse','Camel']],['How many days are in a week?','7',['5','6','7','8']],['Which season comes after spring?','Summer',['Winter','Autumn','Summer','Spring']],['Which instrument has keys?','Piano',['Drum','Flute','Piano','Violin']],['Which continent is Brazil in?','South America',['Africa','Europe','South America','Asia']],['What do bees make?','Honey',['Milk','Honey','Silk','Wax paper']],['Which shape has four equal sides and four right angles?','Square',['Triangle','Circle','Square','Oval']],['Which direction does the sun rise from?','East',['North','South','East','West']]
-  },
-  middle:[['Which country has the city of Kyoto?','Japan',['China','Japan','Thailand','Vietnam']],['What is the largest hot desert?','Sahara',['Gobi','Kalahari','Sahara','Mojave']],['Which layer of Earth is liquid?','Outer core',['Crust','Mantle','Inner core','Outer core']],['Who wrote The Hobbit?','J. R. R. Tolkien',['C. S. Lewis','J. R. R. Tolkien','Roald Dahl','Jules Verne']],['What is the currency of the United Kingdom?','Pound sterling',['Euro','Pound sterling','Yen','Dollar']],['Which line divides Earth into Northern and Southern Hemispheres?','Equator',['Prime Meridian','Equator','Tropic of Cancer','Arctic Circle']],['Which ancient civilization built Machu Picchu?','Inca',['Maya','Aztec','Inca','Olmec']],['How many chambers does a human heart have?','4',['2','3','4','5']]
-  },
-  advanced:[['Which treaty formally ended World War I with Germany?','Treaty of Versailles',['Treaty of Paris','Treaty of Versailles','Treaty of Ghent','Treaty of Utrecht']],['What is the capital of New Zealand?','Wellington',['Auckland','Christchurch','Wellington','Hamilton']],['Which scientist proposed the three laws of motion?','Isaac Newton',['Galileo Galilei','Isaac Newton','Albert Einstein','Michael Faraday']],['What is the term for a word that reads the same backward and forward?','Palindrome',['Anagram','Homophone','Palindrome','Synonym']],['Which economic term describes a sustained rise in general prices?','Inflation',['Deflation','Inflation','Recession','Subsidy']],['Which ocean current helps warm western Europe?','Gulf Stream',['California Current','Gulf Stream','Labrador Current','Humboldt Current']],['What is the smallest prime number greater than 50?','53',['51','53','55','57']],['Which branch of government interprets laws in the United States?','Judicial',['Executive','Legislative','Judicial','Local']]
+    easy: [
+      ['Which animal is the tallest?', 'Giraffe', ['Elephant', 'Giraffe', 'Horse', 'Camel']],
+      ['How many days are in a week?', '7', ['5', '6', '7', '8']],
+      ['Which season comes after spring?', 'Summer', ['Winter', 'Autumn', 'Summer', 'Spring']],
+      ['Which instrument has keys?', 'Piano', ['Drum', 'Flute', 'Piano', 'Violin']],
+      ['Which continent is Brazil in?', 'South America', ['Africa', 'Europe', 'South America', 'Asia']],
+      ['What do bees make?', 'Honey', ['Milk', 'Honey', 'Silk', 'Wax paper']],
+      ['Which shape has four equal sides and four right angles?', 'Square', ['Triangle', 'Circle', 'Square', 'Oval']],
+      ['Which direction does the sun rise from?', 'East', ['North', 'South', 'East', 'West']],
+      ['How many colors are traditionally named in a rainbow?', '7', ['5', '6', '7', '8']],
+      ['Which animal is known for carrying its home on its back?', 'Turtle', ['Fox', 'Turtle', 'Rabbit', 'Deer']]
+    ],
+    middle: [
+      ['Which country has the city of Kyoto?', 'Japan', ['China', 'Japan', 'Thailand', 'Vietnam']],
+      ['What is the largest hot desert?', 'Sahara', ['Gobi', 'Kalahari', 'Sahara', 'Mojave']],
+      ['Which layer of Earth is liquid?', 'Outer core', ['Crust', 'Mantle', 'Inner core', 'Outer core']],
+      ['Who wrote The Hobbit?', 'J. R. R. Tolkien', ['C. S. Lewis', 'J. R. R. Tolkien', 'Roald Dahl', 'Jules Verne']],
+      ['What is the currency of the United Kingdom?', 'Pound sterling', ['Euro', 'Pound sterling', 'Yen', 'Dollar']],
+      ['Which line divides Earth into Northern and Southern Hemispheres?', 'Equator', ['Prime Meridian', 'Equator', 'Tropic of Cancer', 'Arctic Circle']],
+      ['Which ancient civilization built Machu Picchu?', 'Inca', ['Maya', 'Aztec', 'Inca', 'Olmec']],
+      ['How many chambers does a human heart have?', '4', ['2', '3', '4', '5']],
+      ['Which planet has the shortest year?', 'Mercury', ['Venus', 'Earth', 'Mercury', 'Mars']],
+      ['What is the name of the longest river in South America?', 'Amazon River', ['Nile River', 'Amazon River', 'Danube River', 'Thames River']]
+    ],
+    advanced: [
+      ['Which treaty formally ended World War I with Germany?', 'Treaty of Versailles', ['Treaty of Paris', 'Treaty of Versailles', 'Treaty of Ghent', 'Treaty of Utrecht']],
+      ['What is the capital of New Zealand?', 'Wellington', ['Auckland', 'Christchurch', 'Wellington', 'Hamilton']],
+      ['Which scientist proposed the three laws of motion?', 'Isaac Newton', ['Galileo Galilei', 'Isaac Newton', 'Albert Einstein', 'Michael Faraday']],
+      ['What is a word that reads the same backward and forward called?', 'Palindrome', ['Anagram', 'Homophone', 'Palindrome', 'Synonym']],
+      ['Which economic term describes a sustained rise in general prices?', 'Inflation', ['Deflation', 'Inflation', 'Recession', 'Subsidy']],
+      ['Which ocean current helps warm western Europe?', 'Gulf Stream', ['California Current', 'Gulf Stream', 'Labrador Current', 'Humboldt Current']],
+      ['What is the smallest prime number greater than 50?', '53', ['51', '53', '55', '57']],
+      ['Which branch of the U.S. government interprets laws?', 'Judicial', ['Executive', 'Legislative', 'Judicial', 'Local']],
+      ['Which element has the chemical symbol W?', 'Tungsten', ['Tin', 'Tungsten', 'Titanium', 'Tellurium']],
+      ['Which astronomical unit measures the distance light travels in one year?', 'Light-year', ['Parsec', 'Light-year', 'Astronomical unit', 'Kilometer']]
+    ]
   },
   Spelling: {
-    easy:[['Choose the correct spelling.','Because',['Becaus','Because','Beacause','Becose']],['Choose the correct spelling.','Favorite',['Favrite','Favourit','Favorite','Favorate']],['Choose the correct spelling.','Library',['Libary','Library','Librery','Liberry']],['Choose the correct spelling.','People',['Peple','Peeple','People','Peopel']],['Choose the correct spelling.','Friendship',['Frendship','Friendship','Freindship','Friendshipp']],['Choose the correct spelling.','Animal',['Animel','Anamal','Animal','Animmal']],['Choose the correct spelling.','Different',['Diffrent','Different','Diferent','Differrent']],['Choose the correct spelling.','Remember',['Remmember','Remember','Remeber','Remember']]
-  },
-  middle:[['Choose the correct spelling.','Accommodate',['Acommodate','Accommodate','Acomodate','Accomadate']],['Choose the correct spelling.','Embarrass',['Embarass','Embarras','Embarrass','Embaras']],['Choose the correct spelling.','Occasion',['Ocassion','Occasion','Occaision','Ocasion']],['Choose the correct spelling.','Privilege',['Privelege','Privilege','Priviledge','Privilage']],['Choose the correct spelling.','Recommend',['Reccomend','Recomend','Recommend','Recommmend']],['Choose the correct spelling.','Maintenance',['Maintainance','Maintenence','Maintenance','Maintanance']],['Choose the correct spelling.','Conscience',['Consciense','Conscience','Concience','Conscince']],['Choose the correct spelling.','Pronunciation',['Pronounciation','Pronunciation','Pronuncation','Pronounciaton']]
-  },
-  advanced:[['Choose the correct spelling.','Conscientious',['Consciencious','Conscientious','Conscientous','Conscentious']],['Choose the correct spelling.','Maneuver',['Manuever','Maneuver','Maneuvre','Manuver']],['Choose the correct spelling.','Miscellaneous',['Miscelaneous','Miscellanious','Miscellaneous','Mischellaneous']],['Choose the correct spelling.','Idiosyncrasy',['Idiosyncracy','Idiosyncrasy','Idiosyncrasy','Idiosyncrasy']],['Choose the correct spelling.','Supersede',['Supercede','Supersede','Superseed','Supersceed']],['Choose the correct spelling.','Entrepreneur',['Entreprenur','Enterpreneur','Entrepreneur','Entreprenuer']],['Choose the correct spelling.','Rhythm',['Rythm','Rhythym','Rhythm','Rithm']],['Choose the correct spelling.','Inoculate',['Inocculate','Inoculate','Inocullate','Inoculatte']]
+    easy: [
+      ['Which spelling is correct: Because?', 'Because', ['Becaus', 'Because', 'Beacause', 'Becose']],
+      ['Which spelling is correct: Favorite?', 'Favorite', ['Favrite', 'Favourit', 'Favorite', 'Favorate']],
+      ['Which spelling is correct: Library?', 'Library', ['Libary', 'Library', 'Librery', 'Liberry']],
+      ['Which spelling is correct: People?', 'People', ['Peple', 'Peeple', 'People', 'Peopel']],
+      ['Which spelling is correct: Friendship?', 'Friendship', ['Frendship', 'Friendship', 'Freindship', 'Friendshipp']],
+      ['Which spelling is correct: Animal?', 'Animal', ['Animel', 'Anamal', 'Animal', 'Animmal']],
+      ['Which spelling is correct: Different?', 'Different', ['Diffrent', 'Different', 'Diferent', 'Differrent']],
+      ['Which spelling is correct: Remember?', 'Remember', ['Remmember', 'Remember', 'Remeber', 'Remembar']],
+      ['Which spelling is correct: Beautiful?', 'Beautiful', ['Beutiful', 'Beautiful', 'Beautifull', 'Beatiful']],
+      ['Which spelling is correct: Tomorrow?', 'Tomorrow', ['Tommorow', 'Tomorow', 'Tomorrow', 'Tommorrow']]
+    ],
+    middle: [
+      ['Which spelling is correct: Accommodate?', 'Accommodate', ['Acommodate', 'Accommodate', 'Acomodate', 'Accomadate']],
+      ['Which spelling is correct: Embarrass?', 'Embarrass', ['Embarass', 'Embarras', 'Embarrass', 'Embaras']],
+      ['Which spelling is correct: Occasion?', 'Occasion', ['Ocassion', 'Occasion', 'Occaision', 'Ocasion']],
+      ['Which spelling is correct: Privilege?', 'Privilege', ['Privelege', 'Privilege', 'Priviledge', 'Privilage']],
+      ['Which spelling is correct: Recommend?', 'Recommend', ['Reccomend', 'Recomend', 'Recommend', 'Recommmend']],
+      ['Which spelling is correct: Maintenance?', 'Maintenance', ['Maintainance', 'Maintenence', 'Maintenance', 'Maintanance']],
+      ['Which spelling is correct: Conscience?', 'Conscience', ['Consciense', 'Conscience', 'Concience', 'Conscince']],
+      ['Which spelling is correct: Pronunciation?', 'Pronunciation', ['Pronounciation', 'Pronunciation', 'Pronuncation', 'Pronounciaton']],
+      ['Which spelling is correct: Beginning?', 'Beginning', ['Begining', 'Begginning', 'Beginning', 'Beginnning']],
+      ['Which spelling is correct: Independent?', 'Independent', ['Independant', 'Independent', 'Independet', 'Independantt']]
+    ],
+    advanced: [
+      ['Which spelling is correct: Conscientious?', 'Conscientious', ['Consciencious', 'Conscientious', 'Conscientous', 'Conscentious']],
+      ['Which spelling is correct: Maneuver?', 'Maneuver', ['Manuever', 'Maneuver', 'Maneuvre', 'Manuver']],
+      ['Which spelling is correct: Miscellaneous?', 'Miscellaneous', ['Miscelaneous', 'Miscellanious', 'Miscellaneous', 'Mischellaneous']],
+      ['Which spelling is correct: Idiosyncrasy?', 'Idiosyncrasy', ['Idiosyncracy', 'Idiosyncrasy', 'Idiosincrasy', 'Idiosyncrasy?']],
+      ['Which spelling is correct: Supersede?', 'Supersede', ['Supercede', 'Supersede', 'Superseed', 'Supersceed']],
+      ['Which spelling is correct: Entrepreneur?', 'Entrepreneur', ['Entreprenur', 'Enterpreneur', 'Entrepreneur', 'Entreprenuer']],
+      ['Which spelling is correct: Rhythm?', 'Rhythm', ['Rythm', 'Rhythym', 'Rhythm', 'Rithm']],
+      ['Which spelling is correct: Inoculate?', 'Inoculate', ['Inocculate', 'Inoculate', 'Inocullate', 'Inoculatte']],
+      ['Which spelling is correct: Ubiquitous?', 'Ubiquitous', ['Ubiqitous', 'Ubiquitous', 'Ubiquitious', 'Ubiquitus']],
+      ['Which spelling is correct: Perseverance?', 'Perseverance', ['Perserverance', 'Perseverance', 'Perseverence', 'Perseveranse']]
+    ]
   },
   Science: {
-    easy:[['Which part of the body helps you breathe?','Lungs',['Heart','Lungs','Stomach','Kidneys']],['What do plants need from sunlight?','Energy',['Sound','Energy','Salt','Oxygen only']],['What state of matter is ice?','Solid',['Liquid','Gas','Solid','Plasma']],['Which planet do we live on?','Earth',['Mars','Venus','Earth','Jupiter']],['What do magnets attract?','Some metals',['All plastic','Some metals','Paper','Wood']],['Which animal group has feathers?','Birds',['Mammals','Reptiles','Birds','Amphibians']],['What is frozen water called?','Ice',['Steam','Rain','Ice','Dew']],['Which organ pumps blood?','Heart',['Lungs','Brain','Heart','Liver']]
-  },
-  middle:[['Which cell structure contains most genetic information?','Nucleus',['Cell wall','Nucleus','Ribosome','Vacuole']],['What is the chemical symbol for oxygen?','O',['Ox','O','Og','Om']],['What type of energy is stored in food?','Chemical energy',['Sound energy','Chemical energy','Light energy','Nuclear energy']],['Which process changes liquid water into gas?','Evaporation',['Condensation','Freezing','Evaporation','Melting']],['What is the largest organ of the human body?','Skin',['Liver','Skin','Lung','Brain']],['Which blood cells help fight infection?','White blood cells',['Red blood cells','Platelets','White blood cells','Plasma']],['What is the basic unit of a chemical element?','Atom',['Cell','Atom','Molecule','Tissue']],['Which planet has prominent rings?','Saturn',['Mars','Earth','Saturn','Mercury']]
-  },
-  advanced:[['What is the pH of a neutral solution at room temperature?','7',['0','5','7','14']],['Which molecule carries genetic instructions?','DNA',['ATP','DNA','Glucose','RNA polymerase']],['What is the acceleration due to gravity near Earth’s surface?','About 9.8 m/s²',['About 4.9 m/s²','About 9.8 m/s²','About 15 m/s²','About 20 m/s²']],['Which organelle is the main site of aerobic respiration?','Mitochondrion',['Chloroplast','Mitochondrion','Golgi apparatus','Lysosome']],['What is the name for a substance that speeds a reaction without being consumed?','Catalyst',['Solvent','Reactant','Catalyst','Isotope']],['Which law states that energy cannot be created or destroyed?','Conservation of energy',['Newton’s first law','Conservation of energy','Ohm’s law','Boyle’s law']],['What is the approximate number of Avogadro’s constant?','6.02 × 10²³',['6.02 × 10²¹','6.02 × 10²²','6.02 × 10²³','6.02 × 10²⁴']],['Which type of bond involves sharing electron pairs?','Covalent',['Ionic','Metallic','Covalent','Hydrogen']]
+    easy: [
+      ['Which part of the body helps you breathe?', 'Lungs', ['Heart', 'Lungs', 'Stomach', 'Kidneys']],
+      ['What do plants need from sunlight?', 'Energy', ['Sound', 'Energy', 'Salt', 'Oxygen only']],
+      ['What state of matter is ice?', 'Solid', ['Liquid', 'Gas', 'Solid', 'Plasma']],
+      ['Which planet do we live on?', 'Earth', ['Mars', 'Venus', 'Earth', 'Jupiter']],
+      ['What do magnets attract?', 'Some metals', ['All plastic', 'Some metals', 'Paper', 'Wood']],
+      ['Which animal group has feathers?', 'Birds', ['Mammals', 'Reptiles', 'Birds', 'Amphibians']],
+      ['What is frozen water called?', 'Ice', ['Steam', 'Rain', 'Ice', 'Dew']],
+      ['Which organ pumps blood?', 'Heart', ['Lungs', 'Brain', 'Heart', 'Liver']],
+      ['What do caterpillars turn into?', 'Butterflies or moths', ['Birds', 'Frogs', 'Butterflies or moths', 'Fish']],
+      ['What is the closest star to Earth?', 'The Sun', ['Sirius', 'Polaris', 'The Sun', 'Vega']]
+    ],
+    middle: [
+      ['Which cell structure contains most genetic information?', 'Nucleus', ['Cell wall', 'Nucleus', 'Ribosome', 'Vacuole']],
+      ['What is the chemical symbol for oxygen?', 'O', ['Ox', 'O', 'Og', 'Om']],
+      ['What type of energy is stored in food?', 'Chemical energy', ['Sound energy', 'Chemical energy', 'Light energy', 'Nuclear energy']],
+      ['Which process changes liquid water into gas?', 'Evaporation', ['Condensation', 'Freezing', 'Evaporation', 'Melting']],
+      ['What is the largest organ of the human body?', 'Skin', ['Liver', 'Skin', 'Lung', 'Brain']],
+      ['Which blood cells help fight infection?', 'White blood cells', ['Red blood cells', 'Platelets', 'White blood cells', 'Plasma']],
+      ['What is the basic unit of a chemical element?', 'Atom', ['Cell', 'Atom', 'Molecule', 'Tissue']],
+      ['Which planet has prominent rings?', 'Saturn', ['Mars', 'Earth', 'Saturn', 'Mercury']],
+      ['What is the process by which plants make food using light?', 'Photosynthesis', ['Respiration', 'Photosynthesis', 'Digestion', 'Fermentation']],
+      ['What is the name for an animal that eats both plants and animals?', 'Omnivore', ['Herbivore', 'Carnivore', 'Omnivore', 'Decomposer']]
+    ],
+    advanced: [
+      ['What is the pH of a neutral solution at room temperature?', '7', ['0', '5', '7', '14']],
+      ['Which molecule carries genetic instructions?', 'DNA', ['ATP', 'DNA', 'Glucose', 'RNA polymerase']],
+      ['What is the acceleration due to gravity near Earth’s surface?', 'About 9.8 m/s²', ['About 4.9 m/s²', 'About 9.8 m/s²', 'About 15 m/s²', 'About 20 m/s²']],
+      ['Which organelle is the main site of aerobic respiration?', 'Mitochondrion', ['Chloroplast', 'Mitochondrion', 'Golgi apparatus', 'Lysosome']],
+      ['What is a substance that speeds up a reaction without being consumed?', 'Catalyst', ['Solvent', 'Reactant', 'Catalyst', 'Isotope']],
+      ['Which law states that energy cannot be created or destroyed?', 'Conservation of energy', ['Newton’s first law', 'Conservation of energy', 'Ohm’s law', 'Boyle’s law']],
+      ['What is the approximate value of Avogadro’s constant?', '6.02 × 10²³', ['6.02 × 10²¹', '6.02 × 10²²', '6.02 × 10²³', '6.02 × 10²⁴']],
+      ['Which type of bond involves sharing electron pairs?', 'Covalent', ['Ionic', 'Metallic', 'Covalent', 'Hydrogen']],
+      ['What is the name for the change from solid directly to gas?', 'Sublimation', ['Condensation', 'Sublimation', 'Deposition', 'Fusion']],
+      ['Which part of a neuron receives signals from other cells?', 'Dendrites', ['Axon', 'Dendrites', 'Myelin sheath', 'Synapse']]
+    ]
   }
 };
 function shuffle(items){const a=[...items];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
 function gradeBand(grade){const g=String(grade??'6').toLowerCase();if(g==='k'||g==='0'||g==='1'||g==='2')return 'easy';const n=Number(g);if(n<=5)return 'easy';if(n<=8)return 'middle';return 'advanced';}
-function gamePool(subject,grade){return [...quizSets[subject],...extraQuizSets[subject][gradeBand(grade)]];}
+function gamePool(subject,grade){const bandPool=extraQuizSets[subject]?.[gradeBand(grade)]||[];return bandPool.length>=5?bandPool:[...(quizSets[subject]||[]),...bandPool];}
 function readData(){try{return {...defaultData,...JSON.parse(localStorage.getItem(KEY)||'{}')}}catch{return defaultData}}
 function App(){
  const [data,setData]=useState(readData); const [tab,setTab]=useState('Planner'); const [user,setUser]=useState(null); const [notice,setNotice]=useState(''); const [busy,setBusy]=useState(false);
@@ -64,7 +188,7 @@ function App(){
  useEffect(()=>{if(supabase){supabase.auth.getSession().then(({data:{session}})=>{if(session){setUser(session.user);loadProfile(session.user)}});const {data:sub}=supabase.auth.onAuthStateChange((_e,s)=>{setUser(s?.user||null);if(s?.user)loadProfile(s.user)});return()=>sub.subscription.unsubscribe()}},[]);
  async function loadProfile(u){if(!supabase)return;const {data:p}=await supabase.from('profiles').select('*').eq('id',u.id).maybeSingle();if(p)setData(d=>({...d,profile:p}));}
  function update(patch){setData(d=>({...d,...patch}))} function say(s){setNotice(s);setTimeout(()=>setNotice(''),3500)}
- async function signUp(){if(!displayName.trim()||!authEmail||authPassword.length<6){say('Enter your name, email, and a password with at least 6 characters.');return;}if(!supabase){update({profile:{display_name:displayName,role,grade,local:true}});say('Demo profile created. Connect Supabase to enable real accounts.');setTab('Planner');return;}setBusy(true);const {data:r,error}=await supabase.auth.signUp({email:authEmail,password:authPassword,options:{data:{display_name:displayName,role,grade:Number(grade)}}});if(error)say(error.message);else if(r.user){const {error:e}=await supabase.from('profiles').upsert({id:r.user.id,display_name:displayName,role,grade:Number(grade)});if(e)say(e.message);else{update({profile:{display_name:displayName,role,grade:Number(grade)}});say('Account created!');setTab('Planner')}}setBusy(false)}
+ async function signUp(){if(!displayName.trim()||!authEmail||authPassword.length<6){say('Enter your name, email, and a password with at least 6 characters.');return;}if(!supabase){update({profile:{display_name:displayName,role,grade,local:true}});say('Demo profile created. Connect Supabase to enable real accounts.');setTab('Planner');return;}setBusy(true);const {data:r,error}=await supabase.auth.signUp({email:authEmail,password:authPassword,options:{data:{display_name:displayName,role,grade:grade==='K'?'K':Number(grade)}}});if(error)say(error.message);else if(r.user){const {error:e}=await supabase.from('profiles').upsert({id:r.user.id,display_name:displayName,role,grade:grade==='K'?'K':Number(grade)});if(e)say(e.message);else{update({profile:{display_name:displayName,role,grade:grade==='K'?'K':Number(grade)}});say('Account created!');setTab('Planner')}}setBusy(false)}
  async function signIn(){if(!supabase){say('Add Supabase settings in Vercel to use real sign-in. You can use the demo profile above.');return;}setBusy(true);const {error}=await supabase.auth.signInWithPassword({email:authEmail,password:authPassword});if(error)say(error.message);else setTab('Planner');setBusy(false)}
  async function signOut(){if(supabase)await supabase.auth.signOut();update({profile:null});setUser(null);setTab('Planner')}
  function addAssignment(e){e.preventDefault();if(!title.trim()||!due){say('Add an assignment name and due date.');return;}const a={id:crypto.randomUUID(),title:title.trim(),subject:subject||'Other',due,difficulty,minutes:Number(minutes)||30,priority:manualPriority,done:false,createdAt:Date.now()};update({assignments:[...data.assignments,a]});setTitle('');setSubject('');setDue('');say('Assignment added!')}
