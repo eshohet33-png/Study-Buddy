@@ -1,5 +1,13 @@
 # Study Buddy v3 — fresh rebuild
 
+## Latest update: randomized questions
+- Each learning-game round randomly selects 5 questions from a larger question bank.
+- Questions are not repeated within the same round.
+- The question bank is selected using the student's saved grade: elementary (K–5), middle (6–8), or high-school (9–12) difficulty.
+- Each boss topic now has a larger pool, and each battle randomly selects 10 questions without repeats.
+- Starting another round or boss battle reshuffles the selection.
+
+
 A clean Vite + React project intended for the existing Vercel project.
 
 ## Included in this first rebuild
