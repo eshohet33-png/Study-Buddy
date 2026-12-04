@@ -3,7 +3,7 @@
 ## Latest update: randomized questions
 - Each learning-game round randomly selects 5 questions from a larger question bank.
 - Questions are not repeated within the same round.
-- The question bank is selected using the student's saved grade: elementary (K–5), middle (6–8), or high-school (9–12) difficulty.
+- The question bank is selected using the student's saved grade: elementary (K–5), middle (6–8), or high-school (9–12) difficulty. Kindergarten is handled as the elementary band.
 - Each boss topic now has a larger pool, and each battle randomly selects 10 questions without repeats.
 - Starting another round or boss battle reshuffles the selection.
 
@@ -35,12 +35,12 @@ Run `supabase-setup.sql` in the Supabase SQL Editor. The script creates/updates 
 - Cloud class creation and joining are connected, but this initial fresh build still needs the complete teacher assignment-progress dashboard and student cloud assignment feed wired into the UI.
 - The shop currently includes theme purchases; pets, accessories, and animated effects are not yet implemented.
 - Boss characters are represented by friendly themed artwork/emoji; animated boss movement is not implemented yet.
-- Grade is saved on the profile, but question difficulty scaling by grade still needs to be connected to each quiz bank.
-- The timer's pause control pauses the countdown; the timer UI currently uses the same button to resume only after restarting the session. This needs a follow-up polish pass.
+- Grade-based question difficulty is active in the learning games; Kindergarten through Grade 5 use the elementary pool, Grades 6–8 use the middle-school pool, and Grades 9–12 use the high-school pool.
 
 These are explicit remaining tasks, not features that should be assumed complete.
 
 
 ## Recent updates
+- Fixed a malformed question-bank object that prevented Vite from parsing `src/main.jsx`; the full source now passes a JavaScript/JSX syntax parse.
 - Learning Games now show a round-results screen with score out of 5, percentage, and coin reward.
 - Added four premium scenic wallpapers: Mountain Sunrise (180 coins), Alpine Lake (220), Enchanted Forest (250), and Desert Dunes (200).
