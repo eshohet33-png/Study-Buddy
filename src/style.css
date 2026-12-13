@@ -442,3 +442,63 @@ body[data-sb-theme="space"]{background:linear-gradient(135deg,rgba(8,12,35,.42),
 
 /* Teacher accounts have two summary cards because league stats are student-only. */
 .stats.stats-teacher{grid-template-columns:repeat(2,minmax(0,1fr))}
+
+/* Clickable class cards and per-class assignment view */
+.class-select-card { display:flex; align-items:center; gap:12px; }
+.class-open-button { display:flex; flex:1; align-items:center; justify-content:space-between; gap:16px; text-align:left; border:0; background:transparent; color:inherit; padding:8px; cursor:pointer; min-width:0; }
+.class-open-button .assignment-info { flex:1; min-width:0; }
+.class-open-button > span { white-space:nowrap; font-weight:600; color:var(--accent, #5b5bd6); }
+.class-select-card.selected-class { outline:2px solid var(--accent, #5b5bd6); outline-offset:1px; }
+.class-assignment-panel { margin:18px 0; padding:18px; border:1px solid var(--border, #d9ddea); border-radius:16px; }
+.class-assignment-panel > h3 { margin-top:0; }
+@media (max-width:560px) { .class-select-card { align-items:flex-start; flex-wrap:wrap; } .class-open-button { align-items:flex-start; flex-direction:column; gap:6px; } }
+
+/* Soft translucent glass bubbles: keep the background visible through panels. */
+header,
+nav,
+main,
+.stats div,
+.assignment,
+.settings-row,
+.empty,
+.quiz,
+.battle,
+.boss-card,
+.league-current,
+.league-list div,
+.shop-card,
+.day,
+.month-item,
+.flashcard,
+.timer-display {
+  background-color: rgba(255, 255, 255, 0.54);
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  border-color: rgba(255, 255, 255, 0.68);
+}
+header { background: rgba(255,255,255,.48); }
+nav { background: rgba(255,255,255,.38); }
+main { background: rgba(255,255,255,.48); }
+.stats div { background: linear-gradient(145deg, rgba(255,255,255,.62), rgba(247,250,255,.38)); }
+.assignment { background: linear-gradient(110deg, rgba(255,255,255,.52), rgba(250,252,255,.34)); }
+.settings-row { background: linear-gradient(110deg, rgba(246,248,255,.56), rgba(251,252,255,.36)); }
+.empty { background: linear-gradient(145deg, rgba(250,252,255,.48), rgba(245,248,255,.32)); }
+.quiz,.battle { background: linear-gradient(145deg, rgba(255,255,255,.58), rgba(247,249,255,.38)); }
+.boss-card { background: linear-gradient(160deg, rgba(255,255,255,.60), rgba(248,250,255,.36)); }
+.league-current { background: linear-gradient(120deg, rgba(250,248,255,.56), rgba(240,237,255,.34)); }
+.league-list div { background: rgba(252,253,255,.38); }
+.shop-card { background: linear-gradient(155deg, rgba(255,255,255,.58), rgba(250,251,255,.36)); }
+.day { background: linear-gradient(145deg, rgba(255,255,255,.56), rgba(250,252,255,.34)); }
+.month-item { background: rgba(250,252,255,.38); }
+.flashcard { background: radial-gradient(circle at 10% 0%, rgba(255,255,255,.64), rgba(234,241,255,.42) 85%); }
+.flashcard.flipped { background: radial-gradient(circle at 10% 0%, rgba(255,255,255,.64), rgba(230,247,237,.42) 85%); }
+.timer-display { background: radial-gradient(circle at 50% 0%, rgba(255,255,255,.62), rgba(237,243,255,.40) 82%); }
+/* Keep text and controls crisp and readable above the translucent surfaces. */
+.primary, .secondary, nav button.selected { -webkit-backdrop-filter: none; backdrop-filter: none; }
+@media (prefers-reduced-transparency: reduce) {
+  header, nav, main, .stats div, .assignment, .settings-row, .empty, .quiz, .battle, .boss-card, .league-current, .league-list div, .shop-card, .day, .month-item, .flashcard, .timer-display {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    background-color: rgba(255,255,255,.88);
+  }
+}
