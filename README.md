@@ -65,3 +65,9 @@ The signup form lets someone **request** teacher access, but choosing “Teacher
 Teacher shop ownership, selected background, and companion state are stored separately for each signed-in account, so a teacher's free items do not become owned by student accounts on the same browser. Coins and most planner data are still browser-local in this project; they are not a full cloud-synced student profile system.
 
 Never put a Supabase **service-role** key in `.env`, Vercel client variables, or frontend code. Only the publishable/anon public key belongs in the browser app.
+
+
+## Fix for classroom recursion and class assignments
+If the Classes page reports `infinite recursion detected in policy for relation "classes"`, open `fix-class-recursion.sql` and run the entire file in the SQL Editor of your existing Supabase project. It replaces conflicting class and membership policies with non-recursive policies. Then redeploy this project and refresh the page.
+
+Teachers can click a classroom in Classes to open the assignments posted to that classroom. Class assignments also appear in the Planner and Calendar. Students see assignments from the classes they joined.
