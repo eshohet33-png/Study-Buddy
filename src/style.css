@@ -534,3 +534,23 @@ main { background: rgba(255,255,255,.48); }
 .calendar-assignment-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px;}
 .calendar-assignment-info p{margin:4px 0 0;white-space:pre-wrap;}
 @media(max-width:600px){.calendar{gap:4px}.day{min-height:52px;padding:5px;font-size:11px}.day .day-dots i{width:6px;height:6px;min-width:6px}.calendar-day-details{padding:10px}}
+
+/* Companion customization */
+.pet-avatar{position:relative;overflow:visible;isolation:isolate}
+.pet-face{position:relative;z-index:1;line-height:1}
+.pet-accessory{position:absolute;z-index:2;top:-10px;left:50%;transform:translateX(-50%) rotate(-8deg);font-size:25px;line-height:1;filter:drop-shadow(0 2px 2px rgba(30,35,55,.2));pointer-events:none}
+.companion-avatar.large .pet-accessory{top:-15px;font-size:36px}
+.pet-customize-section{margin:24px 0;padding:20px;border:1px solid rgba(160,174,205,.38);border-radius:20px;background:rgba(255,255,255,.48);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pet-customize-section h3{margin:0 0 6px}
+.pet-customize-section .section-head{align-items:center}
+.pet-choice-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px;margin-top:16px}
+.pet-choice{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0;padding:15px 12px;border:1px solid rgba(150,164,194,.35);border-radius:16px;background:rgba(255,255,255,.55);text-align:center}
+.pet-choice-active{border-color:#7b70e8;box-shadow:0 0 0 2px rgba(123,112,232,.16);background:rgba(235,232,255,.68)}
+.pet-choice-emoji{display:grid;place-items:center;width:64px;height:64px;border-radius:18px;background:rgba(255,255,255,.72);font-size:42px;line-height:1}
+.pet-choice strong{font-size:13px;line-height:1.35}
+.pet-choice small{color:var(--sb-ink,#536079);font-size:12px}
+.pet-choice button{width:100%;margin-top:auto}
+.accessory-preview{position:relative;display:flex;align-items:center;justify-content:center;gap:0}
+.accessory-preview span{font-size:38px}
+.accessory-preview i{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-size:24px;font-style:normal;filter:drop-shadow(0 1px 2px rgba(30,35,55,.18))}
+@media(max-width:560px){.pet-customize-section{padding:14px}.pet-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-choice{padding:12px 9px}}
