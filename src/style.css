@@ -439,3 +439,6 @@ body[data-sb-theme="space"]{background:linear-gradient(135deg,rgba(8,12,35,.42),
 .companion-profile{display:block;text-align:center;max-width:480px;margin:24px auto;padding:26px}
 .companion-profile button{margin:14px auto}
 @media(max-width:560px){.companion-banner,.companion-shop-card{align-items:flex-start;flex-wrap:wrap}.companion-banner button,.companion-shop-card>button{margin-left:0}.companion-shop-card>button{width:100%}}
+
+/* Teacher accounts have two summary cards because league stats are student-only. */
+.stats.stats-teacher{grid-template-columns:repeat(2,minmax(0,1fr))}
