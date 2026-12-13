@@ -45,33 +45,14 @@ These are explicit remaining tasks, not features that should be assumed complete
 - Learning Games now show a round-results screen with score out of 5, percentage, and coin reward.
 - Added four premium scenic wallpapers: Mountain Sunrise (180 coins), Alpine Lake (220), Enchanted Forest (250), and Desert Dunes (200).
 
-## Authentication setup (required for real sign-in)
 
-The sign-in form uses Supabase Auth; it does not store passwords in the browser. Real accounts will not work until the following configuration is completed:
+## Class calendar color update
+- Calendar assignment dots are colored consistently by class/subject (common subjects use a matching palette; other class names receive a stable color).
+- The monthly assignment list uses the same color and displays its class/subject label.
+- Added a color legend and widened the responsive desktop layout.
+- Fixed the missing Boss Battles subject state that caused the Boss Battles screen to crash.
 
-1. Create a Supabase project.
-2. In the Supabase SQL Editor, run the full `supabase-setup.sql` file.
-3. Copy the project URL and a **publishable** key (or the legacy **anon/public** key) into your local `.env` file or the Vercel project environment variables:
-   - `VITE_SUPABASE_URL`
-   - `VITE_SUPABASE_PUBLISHABLE_KEY` (or `VITE_SUPABASE_ANON_KEY`)
-4. In Supabase **Authentication → URL Configuration**, set the Site URL to your deployed website and add the deployed URL plus your local development URL (for example `http://localhost:5173/**`) to the Redirect URLs list. The URL must allow the domain where the confirmation link sends the user.
-5. After changing Vercel environment variables, redeploy the app. For local development, restart `npm run dev` after editing `.env`.
-6. Create an account and confirm the email if email confirmation is enabled. Then sign in with the same email and password.
-
-### Teacher access and free shop
-
-The signup form lets someone **request** teacher access, but choosing “Teacher” does not grant teacher privileges automatically. This is deliberate: otherwise any student could select Teacher and get the teacher-only features and free shop. After verifying the person is a teacher, a site administrator can run the teacher-approval `UPDATE` example at the bottom of `supabase-setup.sql` in the Supabase SQL Editor. The approved profile receives the teacher-only navigation and free shop. Existing databases should be reviewed for any teacher profiles that were created before this role check was added.
-
-Teacher shop ownership, selected background, and companion state are stored separately for each signed-in account, so a teacher's free items do not become owned by student accounts on the same browser. Coins and most planner data are still browser-local in this project; they are not a full cloud-synced student profile system.
-
-Never put a Supabase **service-role** key in `.env`, Vercel client variables, or frontend code. Only the publishable/anon public key belongs in the browser app.
-
-
-## Fix for classroom recursion and class assignments
-If the Classes page reports `infinite recursion detected in policy for relation "classes"`, open `fix-class-recursion.sql` and run the entire file in the SQL Editor of your existing Supabase project. It replaces conflicting class and membership policies with non-recursive policies. Then redeploy this project and refresh the page.
-
-Teachers can click a classroom in Classes to open the assignments posted to that classroom. Class assignments also appear in the Planner and Calendar. Students see assignments from the classes they joined.
-
-## Companion customization
-
-Open **Companion** to select your equipped study pet and purchase/equip accessories. Pets include Mochi the cat, a black cat, dog, bunny, fox, and panda. Accessories include hats, crowns, bows, and a flower crown. Students spend coins for additional pets/accessories; approved teacher accounts can get them free. Selections and owned items are saved per account in the current browser using local storage.
+## Status notes
+- This update does not change your existing Supabase project or database. It uses class names already returned by the current app.
+- Pet walking animations and wearable pet accessories are not included in this ZIP; they are not present in the supplied app source.
+- Authentication, Supabase policies, and a full production deployment were not independently verified in this environment.
