@@ -554,3 +554,56 @@ main { background: rgba(255,255,255,.48); }
 .accessory-preview span{font-size:38px}
 .accessory-preview i{position:absolute;top:-5px;left:50%;transform:translateX(-50%);font-size:24px;font-style:normal;filter:drop-shadow(0 1px 2px rgba(30,35,55,.18))}
 @media(max-width:560px){.pet-customize-section{padding:14px}.pet-choice-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.pet-choice{padding:12px 9px}}
+
+
+/* Walking companion across screen */
+.companion-actions-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin: 14px 0 6px;
+}
+.companion-actions-row button {
+  margin: 0;
+}
+.walking-pet-roamer {
+  position: fixed;
+  bottom: 18px;
+  left: 0;
+  z-index: 4;
+  width: 68px;
+  transform-origin: center center;
+  pointer-events: auto;
+  will-change: transform;
+}
+.walking-pet-bob {
+  display: grid;
+  place-items: center;
+  padding: 6px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 0 10px 24px rgba(36, 59, 96, 0.16);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  animation: sb-pet-walk-hop 0.65s ease-in-out infinite;
+}
+.walking-pet-bob .companion-avatar {
+  width: 52px;
+  height: 52px;
+  flex: 0 0 52px;
+  font-size: 34px;
+  border-radius: 16px;
+}
+.walking-pet-bob .pet-accessory {
+  top: -8px;
+  font-size: 20px;
+}
+@keyframes sb-pet-walk-hop {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walking-pet-roamer { display: none; }
+}
