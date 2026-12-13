@@ -71,3 +71,7 @@ Never put a Supabase **service-role** key in `.env`, Vercel client variables, or
 If the Classes page reports `infinite recursion detected in policy for relation "classes"`, open `fix-class-recursion.sql` and run the entire file in the SQL Editor of your existing Supabase project. It replaces conflicting class and membership policies with non-recursive policies. Then redeploy this project and refresh the page.
 
 Teachers can click a classroom in Classes to open the assignments posted to that classroom. Class assignments also appear in the Planner and Calendar. Students see assignments from the classes they joined.
+
+## Companion customization
+
+Open **Companion** to select your equipped study pet and purchase/equip accessories. Pets include Mochi the cat, a black cat, dog, bunny, fox, and panda. Accessories include hats, crowns, bows, and a flower crown. Students spend coins for additional pets/accessories; approved teacher accounts can get them free. Selections and owned items are saved per account in the current browser using local storage.
