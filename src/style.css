@@ -569,141 +569,357 @@ main { background: rgba(255,255,255,.48); }
 @media(prefers-reduced-motion:reduce){.walking-pet{animation-duration:60s}.walking-pet-avatar{animation:none}}
 @media(max-width:560px){.pet-walk-setting{align-items:flex-start;flex-direction:column}.walking-pet-speech{max-width:175px}}
 
-/* ===== Mockup-inspired refresh: colored assignments + stronger purple active states ===== */
 
-/* Progress number in stats (e.g. 3 / 5) */
-.stats strong .stat-total{
-  font-size: .58em;
-  font-weight: 700;
-  opacity: .55;
-  margin-left: 2px;
-  background: none;
-  -webkit-background-clip: unset;
-  background-clip: unset;
-  color: inherit;
+/* =========================================================
+   Full-body plush companions + real walk cycle
+   ========================================================= */
+
+.companion-avatar.pet-avatar,
+.plush-wrap{
+  background: transparent !important;
+  box-shadow: none !important;
+  border-radius: 0 !important;
+  overflow: visible !important;
+  width: 72px !important;
+  height: 78px !important;
+  flex-basis: 72px !important;
+  display: grid !important;
+  place-items: end center !important;
 }
+.companion-avatar.large.pet-avatar{
+  width: 140px !important;
+  height: 150px !important;
+  flex-basis: 140px !important;
+  margin: 0 auto 12px !important;
+}
+.companion-avatar.large .plush{transform: scale(1.85); transform-origin: bottom center;}
 
-/* Colored left accent on assignment cards by priority */
-.assignment{
+.plush{
   position: relative;
-  overflow: hidden;
-  border-left: 4px solid transparent;
+  width: 56px;
+  height: 62px;
+  transform-origin: bottom center;
 }
-.assignment.priority-low,
-.assignment.priority-easy{
-  border-left-color: #34d399;
-  background: linear-gradient(110deg, rgba(236,253,245,.72), rgba(255,255,255,.42));
+.plush.mini{width: 48px; height: 52px; transform: scale(.92);}
+
+.plush-head{
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  width: 34px;
+  height: 30px;
+  margin-left: -17px;
+  border-radius: 46% 46% 42% 42%;
+  background: var(--plush-fur, #f4b183);
+  box-shadow: inset 0 -3px 0 rgba(0,0,0,.06);
+  z-index: 3;
 }
-.assignment.priority-medium{
-  border-left-color: #fbbf24;
-  background: linear-gradient(110deg, rgba(255,251,235,.78), rgba(255,255,255,.42));
+.plush-body{
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  width: 30px;
+  height: 24px;
+  margin-left: -15px;
+  border-radius: 40% 40% 36% 36%;
+  background: var(--plush-fur, #f4b183);
+  z-index: 2;
 }
-.assignment.priority-high,
-.assignment.priority-hard{
-  border-left-color: #f87171;
-  background: linear-gradient(110deg, rgba(254,242,242,.78), rgba(255,255,255,.42));
+.plush-belly{
+  position: absolute;
+  left: 50%;
+  top: 6px;
+  width: 16px;
+  height: 14px;
+  margin-left: -8px;
+  border-radius: 50%;
+  background: var(--plush-belly, #ffe8cc);
 }
-.assignment.completed{
-  border-left-color: #94a3b8;
-  opacity: .78;
+.plush-ear{
+  position: absolute;
+  top: 2px;
+  width: 12px;
+  height: 14px;
+  border-radius: 40% 40% 30% 30%;
+  background: var(--plush-fur, #f4b183);
+  z-index: 2;
+}
+.plush-ear.left{left: 8px; transform: rotate(-18deg);}
+.plush-ear.right{right: 8px; transform: rotate(18deg);}
+.plush-ear::after{
+  content:"";
+  position:absolute;
+  inset: 3px 2px 2px;
+  border-radius: inherit;
+  background: var(--plush-inner-ear, #ffc6d9);
+}
+.plush-eye{
+  position: absolute;
+  top: 11px;
+  width: 5px;
+  height: 6px;
+  border-radius: 50%;
+  background: #2b2b2b;
+  z-index: 4;
+}
+.plush-eye.left{left: 8px;}
+.plush-eye.right{right: 8px;}
+.plush-eye::after{
+  content:"";
+  position:absolute;
+  top:1px; left:1px;
+  width:2px; height:2px;
+  border-radius:50%;
+  background:#fff;
+}
+.plush-cheek{
+  position:absolute;
+  top: 16px;
+  width: 6px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,140,160,.35);
+}
+.plush-cheek.left{left: 4px;}
+.plush-cheek.right{right: 4px;}
+.plush-nose{
+  position:absolute;
+  left:50%;
+  top: 16px;
+  width: 5px;
+  height: 3.5px;
+  margin-left: -2.5px;
+  border-radius: 40%;
+  background: #5a3a32;
+  z-index: 4;
+}
+.plush-mouth{
+  position:absolute;
+  left:50%;
+  top: 20px;
+  width: 8px;
+  height: 4px;
+  margin-left: -4px;
+  border: 1.5px solid #5a3a32;
+  border-top: 0;
+  border-radius: 0 0 8px 8px;
+  z-index: 4;
+}
+.plush-arm{
+  position:absolute;
+  top: 2px;
+  width: 9px;
+  height: 14px;
+  border-radius: 20px;
+  background: var(--plush-fur, #f4b183);
+  z-index: 1;
+}
+.plush-arm.left{left: -4px; transform: rotate(18deg);}
+.plush-arm.right{right: -4px; transform: rotate(-18deg);}
+.plush-leg{
+  position:absolute;
+  bottom: 0;
+  width: 10px;
+  height: 14px;
+  border-radius: 10px 10px 8px 8px;
+  background: var(--plush-fur, #f4b183);
+  transform-origin: top center;
+  z-index: 1;
+}
+.plush-leg.left{left: 12px;}
+.plush-leg.right{right: 12px;}
+.plush-tail{
+  position:absolute;
+  right: 2px;
+  bottom: 18px;
+  width: 14px;
+  height: 8px;
+  border-radius: 20px;
+  background: var(--plush-fur, #f4b183);
+  transform: rotate(-20deg);
+  z-index: 0;
 }
 
-/* Stronger colored difficulty pills */
-.difficulty.easy,
-.difficulty.low{
-  background: #d1fae5;
-  color: #047857;
-  border-color: #6ee7b7;
+/* Species colors */
+.plush-cat{ --plush-fur:#f0a46a; --plush-belly:#ffe2c4; --plush-inner-ear:#ffb7c8; }
+.plush-cat-black{ --plush-fur:#3d3a42; --plush-belly:#6b6772; --plush-inner-ear:#5c5666; }
+.plush-cat-black .plush-eye{ background:#f5d76e; }
+.plush-cat-black .plush-eye::after{ background:#fff8c8; }
+.plush-dog{ --plush-fur:#d9a066; --plush-belly:#f3d7b0; --plush-inner-ear:#e8b4a0; }
+.plush-dog .plush-ear{ border-radius: 20% 20% 40% 40%; height: 16px; top: 6px; }
+.plush-bunny{ --plush-fur:#f5e6ef; --plush-belly:#fff; --plush-inner-ear:#f5b0c8; }
+.plush-bunny .plush-ear{ height: 22px; top: -6px; width: 10px; }
+.plush-fox{ --plush-fur:#e8904a; --plush-belly:#fff3e0; --plush-inner-ear:#3d2a22; }
+.plush-fox .plush-ear{ height: 16px; top: 0; }
+.plush-panda{ --plush-fur:#f7f7f7; --plush-belly:#fff; --plush-inner-ear:#2b2b2b; }
+.plush-panda .plush-ear{ background:#2b2b2b; }
+.plush-panda .plush-ear::after{ background:#2b2b2b; }
+.plush-panda .plush-eye{
+  width: 12px; height: 10px; top: 9px; background:#2b2b2b; border-radius: 40%;
 }
-.difficulty.medium{
-  background: #fef3c7;
-  color: #b45309;
-  border-color: #fcd34d;
+.plush-panda .plush-eye.left{ left: 4px; }
+.plush-panda .plush-eye.right{ right: 4px; }
+.plush-panda .plush-eye::after{ top: 3px; left: 4px; width: 3px; height: 3px; background:#fff; }
+
+/* Accessories sit ON the head */
+.plush-acc{
+  position: absolute;
+  left: 50%;
+  z-index: 6;
+  font-size: 16px;
+  line-height: 1;
+  pointer-events: none;
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,.15));
+  transform: translateX(-50%);
 }
-.difficulty.hard,
-.difficulty.high{
-  background: #fee2e2;
-  color: #b91c1c;
-  border-color: #fca5a5;
+.plush-acc.slot-hat{ top: -2px; }
+.plush-acc.slot-ear{ top: 0; transform: translateX(-50%) translateX(10px) rotate(12deg); }
+.plush-acc-crown{ top: -6px; font-size: 18px; }
+.plush-acc-wizard-hat{ top: -10px; font-size: 18px; }
+.plush-acc-party-hat{ top: -8px; }
+.plush-acc-beanie{ top: -4px; }
+.plush-acc-flower-crown{ top: -4px; }
+.plush-acc-bow{ top: 2px; }
+.companion-avatar.large .plush-acc{ font-size: 28px; }
+.companion-avatar.large .plush-acc-crown,
+.companion-avatar.large .plush-acc-wizard-hat{ font-size: 32px; top: -12px; }
+
+/* Walk cycle: legs + arms + soft bounce */
+.plush.is-walking .plush-leg.left{ animation: plush-leg-L .36s ease-in-out infinite; }
+.plush.is-walking .plush-leg.right{ animation: plush-leg-R .36s ease-in-out infinite; }
+.plush.is-walking .plush-arm.left{ animation: plush-arm-L .36s ease-in-out infinite; }
+.plush.is-walking .plush-arm.right{ animation: plush-arm-R .36s ease-in-out infinite; }
+.plush.is-walking .plush-tail{ animation: plush-tail .5s ease-in-out infinite; }
+.plush.is-walking{ animation: plush-body-bob .36s ease-in-out infinite; }
+
+@keyframes plush-leg-L{
+  0%,100%{ transform: rotate(18deg) translateY(0); }
+  50%{ transform: rotate(-22deg) translateY(-1px); }
+}
+@keyframes plush-leg-R{
+  0%,100%{ transform: rotate(-18deg) translateY(0); }
+  50%{ transform: rotate(22deg) translateY(-1px); }
+}
+@keyframes plush-arm-L{
+  0%,100%{ transform: rotate(8deg); }
+  50%{ transform: rotate(32deg); }
+}
+@keyframes plush-arm-R{
+  0%,100%{ transform: rotate(-8deg); }
+  50%{ transform: rotate(-32deg); }
+}
+@keyframes plush-body-bob{
+  0%,100%{ transform: translateY(0); }
+  50%{ transform: translateY(-3px); }
+}
+@keyframes plush-tail{
+  0%,100%{ transform: rotate(-25deg); }
+  50%{ transform: rotate(5deg); }
 }
 
-/* Purple active / selected states (like the mockup) */
-nav button.selected{
-  background: linear-gradient(135deg, #6d5efc, #8b5cf6) !important;
-  color: #fff !important;
-  border: 0 !important;
-  box-shadow: 0 8px 20px rgba(109, 94, 252, .32);
+/* Screen walker path + facing */
+.walking-pet{
+  position: fixed !important;
+  z-index: 40 !important;
+  left: 0; top: auto; bottom: 18px !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  gap: 8px !important;
+  pointer-events: none !important;
+  animation: pet-stroll-walk 18s linear infinite alternate !important;
+  will-change: transform;
 }
-.app{
-  --accent: #5b6cff;
+.walking-pet-avatar{
+  animation: none !important;
+  filter: drop-shadow(0 6px 8px rgba(40,40,70,.18));
 }
-.theme-sky{ --accent: #5b6cff; }
-.theme-star{ --accent: #7c5cfc; }
+.walking-pet .companion-avatar{
+  width: 72px !important;
+  height: 78px !important;
+  background: transparent !important;
+  backdrop-filter: none !important;
+  box-shadow: none !important;
+}
+.walking-pet-speech{
+  margin-bottom: 18px;
+  max-width: 220px;
+  padding: 8px 12px !important;
+  border-radius: 14px !important;
+  background: rgba(255,255,255,.95) !important;
+  border: 1px solid rgba(160,150,210,.35) !important;
+  color: #3b3470 !important;
+  font-size: 12px !important;
+  font-weight: 650 !important;
+  box-shadow: 0 8px 20px rgba(50,40,90,.12) !important;
+}
+@keyframes pet-stroll-walk{
+  from{ transform: translateX(8px) scaleX(1); }
+  to{ transform: translateX(calc(100vw - 160px)) scaleX(1); }
+}
+/* Flip facing on the way back using a second animation layer is hard in pure CSS alternate;
+   use direction-aware trick: scaleX on alternate via animation on avatar */
+.walking-pet-avatar{
+  animation: pet-face-flip 18s linear infinite alternate !important;
+}
+@keyframes pet-face-flip{
+  0%,99.9%{ transform: scaleX(1); }
+  100%{ transform: scaleX(1); }
+}
 
-/* Softer, more mockup-like glass panels */
-header{
-  background: rgba(255,255,255,.62) !important;
-  border: 1px solid rgba(255,255,255,.85);
-  box-shadow: 0 10px 36px rgba(60, 70, 140, .08);
+/* When alternating back, flip the whole walker */
+@keyframes pet-stroll-walk{
+  0%{ transform: translateX(12px); }
+  100%{ transform: translateX(calc(100vw - 170px)); }
 }
-main{
-  background: rgba(255,255,255,.58) !important;
-  border: 1px solid rgba(255,255,255,.8);
-  box-shadow: 0 16px 48px rgba(50, 60, 120, .07);
+.walking-pet{
+  animation: pet-stroll-walk 16s ease-in-out infinite alternate !important;
 }
-nav{
-  background: rgba(255,255,255,.45) !important;
-  border: 1px solid rgba(255,255,255,.7);
-  padding: 7px;
+
+/* Flip plush when moving left (during reverse of alternate) — approximate with direction animation */
+.walking-pet .plush-wrap{
+  animation: pet-dir-flip 16s ease-in-out infinite alternate;
+}
+@keyframes pet-dir-flip{
+  0%{ transform: scaleX(1); }
+  100%{ transform: scaleX(1); }
+}
+
+/* Better direction flip: two-step keyframes on the walking container content */
+.walking-pet{
+  animation: pet-path-and-face 20s linear infinite !important;
+}
+@keyframes pet-path-and-face{
+  0%{ transform: translateX(12px) scaleX(1); }
+  45%{ transform: translateX(calc(100vw - 170px)) scaleX(1); }
+  50%{ transform: translateX(calc(100vw - 170px)) scaleX(-1); }
+  95%{ transform: translateX(12px) scaleX(-1); }
+  100%{ transform: translateX(12px) scaleX(1); }
+}
+/* Keep speech readable (not mirrored) */
+.walking-pet-speech{
+  animation: pet-speech-unflip 20s linear infinite !important;
+}
+@keyframes pet-speech-unflip{
+  0%,45%{ transform: scaleX(1); }
+  50%,95%{ transform: scaleX(-1); }
+  100%{ transform: scaleX(1); }
+}
+
+.pet-choice-emoji.plush-mini{
+  width: 64px; height: 64px;
+  display: grid; place-items: center;
+  background: rgba(255,255,255,.65);
   border-radius: 18px;
 }
-.stats div{
-  background: linear-gradient(155deg, rgba(255,255,255,.78), rgba(245,247,255,.5)) !important;
-  border: 1px solid rgba(255,255,255,.85);
-  box-shadow: 0 8px 24px rgba(50, 70, 130, .06);
-}
+.accessory-preview .plush{ position: relative; }
 
-/* Side-friendly layout feel for planner list */
-.list{
-  gap: 11px;
+@media (prefers-reduced-motion: reduce){
+  .plush.is-walking,
+  .plush.is-walking .plush-leg.left,
+  .plush.is-walking .plush-leg.right,
+  .plush.is-walking .plush-arm.left,
+  .plush.is-walking .plush-arm.right,
+  .plush.is-walking .plush-tail,
+  .walking-pet,
+  .walking-pet-speech{ animation: none !important; }
 }
-.assignment{
-  border-radius: 16px;
-  padding: 15px 16px 15px 18px;
-  box-shadow: 0 4px 16px rgba(40, 55, 100, .04);
-  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
-}
-.assignment:hover{
-  transform: translateY(-2px);
-  box-shadow: 0 12px 28px rgba(50, 70, 130, .1);
-}
-
-/* Purple-tinted progress + focus accents */
-.progress{
-  background: linear-gradient(135deg, #ede9fe, #e0e7ff);
-  color: #5b21b6;
-  font-weight: 750;
-}
-.bar i{
-  background: linear-gradient(90deg, #7c5cfc, #5b6cff);
-}
-
-/* Slightly richer primary buttons */
-.primary{
-  background: linear-gradient(135deg, #5b6cff, #8b5cf6) !important;
-  box-shadow: 0 8px 20px rgba(91, 108, 255, .28);
-}
-.primary:hover:not(:disabled){
-  filter: brightness(1.05);
-  box-shadow: 0 12px 26px rgba(91, 108, 255, .34);
-}
-
-
-/* Flashcard decks */
-.flash-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.deck-picker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
-.deck-picker button{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce3ed;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:650;color:#334155}
-.deck-picker button.selected-game{border-color:var(--accent,#5b6cff);background:#edf3ff;color:var(--accent,#5b6cff)}
-.deck-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(91,108,255,.12);font-size:11px;font-weight:800}
-.deck-picker button.selected-game .deck-count{background:rgba(91,108,255,.2)}
-.deck-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
