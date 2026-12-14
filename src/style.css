@@ -1370,3 +1370,79 @@ body[data-sb-theme="space"] { background-image:linear-gradient(rgba(18,23,45,.28
   100%{transform:translate3d(12px,0,0)}
 }
 @media(prefers-reduced-motion:reduce){.walking-pet.roam-mode{animation-duration:90s!important}}
+
+
+/* Clear photo backgrounds: no tint layer and no frosted/blurred app surfaces. */
+.app:not(.auth-only) *,
+.app:not(.auth-only) *::before,
+.app:not(.auth-only) *::after {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+body[data-sb-theme] {
+  background-color: #172033 !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-attachment: fixed !important;
+  background-repeat: no-repeat !important;
+}
+.app:not(.auth-only) header,
+.app:not(.auth-only) nav,
+.app:not(.auth-only) main,
+.app:not(.auth-only) .stats div,
+.app:not(.auth-only) .assignment,
+.app:not(.auth-only) .settings-row,
+.app:not(.auth-only) .empty,
+.app:not(.auth-only) .quiz,
+.app:not(.auth-only) .battle,
+.app:not(.auth-only) .boss-card,
+.app:not(.auth-only) .league-current,
+.app:not(.auth-only) .league-list div,
+.app:not(.auth-only) .shop-card,
+.app:not(.auth-only) .day,
+.app:not(.auth-only) .month-item,
+.app:not(.auth-only) .flashcard,
+.app:not(.auth-only) .timer-display,
+.app:not(.auth-only) .appearance-settings,
+.app:not(.auth-only) .pet-customize-section,
+.app:not(.auth-only) .calendar-day-details {
+  -webkit-backdrop-filter: none !important;
+  backdrop-filter: none !important;
+}
+
+/* Face the direction of travel and turn around at each end of the path. */
+.walking-pet.bottom-mode {
+  animation-name: sb-companion-stroll-forward !important;
+  animation-duration: 28s !important;
+  animation-timing-function: linear !important;
+  animation-iteration-count: infinite !important;
+  animation-direction: alternate !important;
+}
+@keyframes sb-companion-stroll-forward {
+  from { transform: translateX(12px); }
+  to { transform: translateX(calc(100vw - 112px)); }
+}
+.walking-pet.bottom-mode .walking-pet-character {
+  animation: sb-companion-face-bottom 56s linear infinite;
+  transform-origin: center bottom;
+}
+@keyframes sb-companion-face-bottom {
+  0%, 48% { transform: scaleX(1); }
+  50%, 98% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+.walking-pet.roam-mode .walking-pet-character {
+  animation: sb-companion-face-roam 46s linear infinite;
+  transform-origin: center bottom;
+}
+@keyframes sb-companion-face-roam {
+  0%, 46% { transform: scaleX(1); }
+  50%, 94% { transform: scaleX(-1); }
+  100% { transform: scaleX(1); }
+}
+
+
+/* Paw prints follow behind the companion and gently fade away. */
+.footprint-layer{position:fixed;inset:0;z-index:39;pointer-events:none;overflow:hidden}
+.pet-footprint{position:fixed;display:block;font-size:17px;line-height:1;opacity:.42;filter:grayscale(1);transform-origin:center;animation:pet-print-fade 5.8s ease-out forwards;will-change:opacity,transform}
+@keyframes pet-print-fade{0%{opacity:.42;transform:scale(.85) rotate(var(--print-tilt,0deg))}20%{opacity:.34}100%{opacity:0;transform:scale(1.08) rotate(var(--print-tilt,0deg))}}
