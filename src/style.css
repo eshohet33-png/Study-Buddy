@@ -1061,3 +1061,21 @@ body{
   .app:not(.auth-only) .assignment-info h3{font-size:15px;}
   .app:not(.auth-only) .assignment-info p{font-size:12px;}
 }
+
+/* Restored companion customization and walking controls */
+.companion-preview{display:flex;flex-direction:column;align-items:center;text-align:center;padding:18px 10px 26px}
+.companion-avatar{position:relative;display:grid;place-items:center;width:76px;height:76px;border-radius:24px;background:rgba(255,255,255,.86);font-size:52px;line-height:1;box-shadow:0 8px 24px rgba(52,63,99,.12)}
+.companion-avatar.large{width:112px;height:112px;border-radius:32px;font-size:76px}
+.pet-accessory{position:absolute;z-index:2;top:-9px;left:50%;transform:translateX(-50%);font-size:25px;line-height:1;pointer-events:none}
+.companion-avatar.large .pet-accessory{font-size:34px;top:-13px}
+.pet-walk-setting{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px;padding:16px;border-top:1px solid rgba(130,145,170,.25)}
+.pet-walk-setting span{display:flex;flex-direction:column;gap:5px}
+.pet-walk-setting small{color:#77839a;font-size:12px;line-height:1.4}
+.pet-walk-setting input{width:22px;height:22px;accent-color:#8068e8;flex:0 0 auto}
+.walking-pet{position:fixed;z-index:40;left:0;bottom:14px;display:flex;align-items:center;pointer-events:none;animation:sb-companion-stroll 28s linear infinite alternate}
+.walking-pet-avatar{animation:sb-companion-bob .55s ease-in-out infinite alternate}
+@keyframes sb-companion-stroll{from{transform:translateX(12px)}to{transform:translateX(calc(100vw - 92px))}}
+@keyframes sb-companion-bob{from{translate:0 0;rotate:-4deg}to{translate:0 -6px;rotate:4deg}}
+.color-preview{padding:16px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid var(--sb-line);}
+.color-preview p{color:inherit!important}
+@media(prefers-reduced-motion:reduce){.walking-pet{animation-duration:60s}.walking-pet-avatar{animation:none}}
