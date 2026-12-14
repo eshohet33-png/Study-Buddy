@@ -697,3 +697,13 @@ nav{
   filter: brightness(1.05);
   box-shadow: 0 12px 26px rgba(91, 108, 255, .34);
 }
+
+
+/* Flashcard decks */
+.flash-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.deck-picker{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.deck-picker button{display:inline-flex;align-items:center;gap:8px;border:1px solid #dce3ed;background:#fff;border-radius:999px;padding:8px 14px;cursor:pointer;font-weight:650;color:#334155}
+.deck-picker button.selected-game{border-color:var(--accent,#5b6cff);background:#edf3ff;color:var(--accent,#5b6cff)}
+.deck-count{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(91,108,255,.12);font-size:11px;font-weight:800}
+.deck-picker button.selected-game .deck-count{background:rgba(91,108,255,.2)}
+.deck-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px;flex-wrap:wrap}
