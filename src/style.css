@@ -1223,3 +1223,56 @@ body[data-sb-theme="berry"]{background:linear-gradient(135deg,#ead4ff,#f8d5e8 55
 .flash-group-bar select { width:100%; max-width:360px; border:1px solid rgba(145,160,190,.45); border-radius:9px; padding:10px 12px; background:rgba(255,255,255,.8); color:inherit; font:inherit; }
 .flash-group-bar > span { color:var(--sb-text-color,var(--sb-ink)); opacity:.75; font-size:12px; padding-bottom:10px; }
 @media(max-width:520px){.flash-group-bar{align-items:stretch;flex-direction:column}.flash-group-bar label,.flash-group-bar select{max-width:none}.flash-group-bar>span{padding:0}}
+
+/* Real photographic shop backgrounds: the selected image fills the page. */
+body[data-sb-theme] { background-size:cover; background-position:center center; background-attachment:fixed; background-repeat:no-repeat; }
+body[data-sb-theme] .app { background:transparent !important; }
+body[data-sb-theme="sky"] { background-image:linear-gradient(rgba(245,249,255,.58),rgba(245,249,255,.70)),url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="mint"] { background-image:linear-gradient(rgba(242,252,246,.60),rgba(242,252,246,.72)),url('https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="sunset"] { background-image:linear-gradient(rgba(255,247,241,.48),rgba(255,247,241,.64)),url('https://images.unsplash.com/photo-1472120435266-53107fd0c44a?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="star"] { background-image:linear-gradient(rgba(22,28,55,.30),rgba(22,28,55,.42)),url('https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="lavender"] { background-image:linear-gradient(rgba(250,245,255,.40),rgba(250,245,255,.54)),url('https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="candy"] { background-image:linear-gradient(rgba(255,247,250,.42),rgba(255,247,250,.55)),url('https://images.unsplash.com/photo-1490730141103-6cac27aaab94?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="meadow"] { background-image:linear-gradient(rgba(246,250,235,.42),rgba(246,250,235,.58)),url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="ocean"] { background-image:linear-gradient(rgba(230,249,252,.38),rgba(230,249,252,.50)),url('https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="peach"] { background-image:linear-gradient(rgba(255,246,237,.42),rgba(255,246,237,.56)),url('https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="berry"] { background-image:linear-gradient(rgba(249,241,251,.42),rgba(249,241,251,.56)),url('https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="tropical"] { background-image:linear-gradient(rgba(235,249,252,.30),rgba(235,249,252,.44)),url('https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="alpine"] { background-image:linear-gradient(rgba(242,247,255,.34),rgba(242,247,255,.50)),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="forest"] { background-image:linear-gradient(rgba(235,247,238,.34),rgba(235,247,238,.48)),url('https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="city"] { background-image:linear-gradient(rgba(237,240,250,.32),rgba(237,240,250,.46)),url('https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="library"] { background-image:linear-gradient(rgba(250,246,237,.34),rgba(250,246,237,.48)),url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="blossom"] { background-image:linear-gradient(rgba(255,244,248,.34),rgba(255,244,248,.48)),url('https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="aurora"] { background-image:linear-gradient(rgba(20,32,57,.30),rgba(20,32,57,.44)),url('https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85'); }
+body[data-sb-theme="space"] { background-image:linear-gradient(rgba(18,23,45,.28),rgba(18,23,45,.42)),url('https://images.unsplash.com/photo-1462331940025-496dfbfc7564?auto=format&fit=crop&w=2000&q=85'); }
+
+/* Per-class calendar color controls */
+.customizable-legend label{display:inline-flex;align-items:center;gap:7px;padding:5px 8px;border:1px solid rgba(135,150,180,.25);border-radius:10px;background:rgba(255,255,255,.52)}
+.customizable-legend label>i{width:10px;height:10px;border-radius:50%;display:inline-block}
+.customizable-legend input[type=color]{width:24px;height:22px;padding:1px;border:0;background:transparent;cursor:pointer}
+
+/* A plush companion has a visible head, torso, arms and feet—not just a floating face. */
+.companion-avatar.plush-companion{position:relative;display:block;overflow:visible;background:transparent;box-shadow:none}
+.plush-head{position:absolute;z-index:3;left:50%;top:-2px;transform:translateX(-50%);font-size:55px;line-height:1;filter:drop-shadow(0 2px 2px rgba(45,45,65,.12))}
+.plush-body{position:absolute;z-index:2;left:50%;bottom:3px;transform:translateX(-50%);width:54%;height:46%;border-radius:48% 48% 42% 42%;background:linear-gradient(135deg,#f8d7bd,#d99d79 72%,#bd805f);border:2px solid rgba(130,82,58,.18);box-shadow:inset 0 -5px 0 rgba(130,75,50,.10)}
+.plush-arm{position:absolute;z-index:1;bottom:18px;width:17px;height:31px;border-radius:18px;background:linear-gradient(90deg,#c88e6b,#f1c5a5);transform-origin:top center}
+.plush-arm-left{left:17px;transform:rotate(22deg)}
+.plush-arm-right{right:17px;transform:rotate(-22deg)}
+.plush-foot{position:absolute;z-index:4;bottom:-5px;width:23px;height:11px;border-radius:50%;background:#a96f53}
+.plush-foot-left{left:25px}.plush-foot-right{right:25px}
+.companion-avatar.large .plush-head{font-size:58px;top:-2px}
+.companion-avatar.large .plush-body{height:48%;bottom:2px}
+.companion-avatar.large .plush-arm{height:35px;bottom:21px;width:18px}
+.walking-pet .companion-avatar.plush-companion{background:transparent;box-shadow:none}
+.walking-pet .plush-head{font-size:28px;top:0}
+.walking-pet .plush-body{height:48%;width:56%;bottom:0;border-width:1px}
+.walking-pet .plush-arm{height:17px;width:8px;bottom:10px}
+.walking-pet .plush-arm-left{left:8px}.walking-pet .plush-arm-right{right:8px}
+.walking-pet-speech{max-width:235px;line-height:1.35;animation:prompt-pop .35s ease-out}
+@keyframes prompt-pop{from{opacity:.3;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:560px){body[data-sb-theme]{background-attachment:scroll}.walking-pet-speech{max-width:175px}}
+
+/* Background shop category filters */
+.shop-categories{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
+.shop-categories button{font-size:12px;padding:8px 12px;border-radius:999px}
+.shop-card .shop-category{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8792a8;margin:0}
