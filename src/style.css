@@ -1276,3 +1276,48 @@ body[data-sb-theme="space"] { background-image:linear-gradient(rgba(18,23,45,.28
 .shop-categories{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 18px}
 .shop-categories button{font-size:12px;padding:8px 12px;border-radius:999px}
 .shop-card .shop-category{font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:#8792a8;margin:0}
+
+/* Match every shop thumbnail to the same full-screen photo used by its theme. */
+.shop-card .swatch{height:145px;background-size:cover!important;background-position:center!important;border-radius:11px;}
+
+/* Companion redesign: remove the avatar tile and give plush parts a matching coat color. */
+.companion-avatar.plush-companion{background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;filter:drop-shadow(0 3px 3px rgba(35,45,65,.13));}
+.companion-avatar.plush-companion:before,.companion-avatar.plush-companion:after{display:none!important;}
+.plush-companion .plush-body{background:var(--pet-coat,linear-gradient(135deg,#d7dce5,#aeb7c6 75%,#929cad));border:2px solid rgba(55,65,80,.16);box-shadow:inset 0 -4px 0 rgba(35,45,55,.09);}
+.plush-companion[data-pet="🐱"]{--pet-coat:linear-gradient(135deg,#d8dce5,#aeb7c6 75%,#929cad)}
+.plush-companion[data-pet="🐶"]{--pet-coat:linear-gradient(135deg,#f4d7a8,#c9955e 75%,#a87545)}
+.plush-companion[data-pet="🐰"]{--pet-coat:linear-gradient(135deg,#fff,#e9e7eb 75%,#d4d0d8)}
+.plush-companion[data-pet="🦊"]{--pet-coat:linear-gradient(135deg,#ffbd75,#e87932 75%,#bd4f24)}
+.plush-companion[data-pet="🐼"]{--pet-coat:linear-gradient(135deg,#fafafa,#dedede 75%,#b9b9b9)}
+.plush-companion[data-pet="🐸"]{--pet-coat:linear-gradient(135deg,#b5e978,#69b94b 75%,#418b36)}
+.plush-companion[data-pet="🐨"]{--pet-coat:linear-gradient(135deg,#d5d5d5,#9c9c9c 75%,#777)}
+.plush-companion[data-pet="🐧"]{--pet-coat:linear-gradient(135deg,#68758a,#35445d 75%,#202d43)}
+/* Four-legged animals are drawn horizontally, with four independently moving legs. */
+.quadruped-pet{width:112px!important;height:86px!important;}
+.quadruped-pet .plush-head{left:21%;top:3px;transform:translateX(-50%);font-size:48px;z-index:5}
+.quadruped-pet .plush-body{left:62%;bottom:13px;width:57%;height:48%;transform:translateX(-50%);border-radius:48% 42% 38% 42%;}
+.quadruped-pet .plush-arm,.quadruped-pet .plush-foot{display:none!important}
+.quad-leg{position:absolute;z-index:1;bottom:2px;width:10px;height:25px;border-radius:8px;background:var(--pet-coat,linear-gradient(135deg,#d8dce5,#929cad));border:1px solid rgba(50,55,65,.12);transform-origin:top center;}
+.quad-front-left{left:69px}.quad-front-right{left:83px}.quad-back-left{left:42px}.quad-back-right{left:54px}
+.quadruped-pet .quad-leg{animation:quad-step .48s ease-in-out infinite alternate}
+.quadruped-pet .quad-front-right,.quadruped-pet .quad-back-left{animation-delay:-.24s}
+@keyframes quad-step{from{transform:rotate(17deg)}to{transform:rotate(-17deg)}}
+.companion-avatar.large.quadruped-pet{width:145px!important;height:112px!important;margin:0 auto 12px}
+.companion-avatar.large.quadruped-pet .plush-head{font-size:61px;left:22%;top:2px}
+.companion-avatar.large.quadruped-pet .plush-body{left:64%;bottom:18px;width:57%;height:49%}
+.companion-avatar.large.quadruped-pet .quad-leg{height:30px;width:12px;bottom:4px}
+.companion-avatar.large.quadruped-pet .quad-front-left{left:91px}.companion-avatar.large.quadruped-pet .quad-front-right{left:108px}.companion-avatar.large.quadruped-pet .quad-back-left{left:56px}.companion-avatar.large.quadruped-pet .quad-back-right{left:73px}
+/* The screen-walking pet uses the same four-leg silhouette at a smaller size. */
+.walking-pet-character.quadruped-pet{width:92px;height:62px;flex:0 0 92px}
+.walking-pet-character.quadruped-pet .walking-pet-avatar{width:90px;height:62px;left:0;bottom:4px}
+.walking-pet-character.quadruped-pet .plush-head{font-size:31px;left:22%;top:2px}
+.walking-pet-character.quadruped-pet .plush-body{left:64%;bottom:10px;width:57%;height:47%}
+.walking-pet-character.quadruped-pet .quad-leg{height:18px;width:7px;bottom:0}
+.walking-pet-character.quadruped-pet .quad-front-left{left:57px}.walking-pet-character.quadruped-pet .quad-front-right{left:68px}.walking-pet-character.quadruped-pet .quad-back-left{left:34px}.walking-pet-character.quadruped-pet .quad-back-right{left:45px}
+.walking-pet-character.quadruped-pet .companion-leg{display:none}
+.walking-pet-character.biped-pet .quad-leg{display:none}
+@media(prefers-reduced-motion:reduce){.quadruped-pet .quad-leg{animation:none!important}}
+.walking-pet-character.quadruped-pet .companion-leg{display:none!important}
+.walking-pet-character.quadruped-pet .quad-leg{height:18px;width:7px;bottom:0}
+.walking-pet-character.quadruped-pet .quad-front-left{left:57px}.walking-pet-character.quadruped-pet .quad-front-right{left:68px}.walking-pet-character.quadruped-pet .quad-back-left{left:34px}.walking-pet-character.quadruped-pet .quad-back-right{left:45px}
+.walking-pet-character.quadruped-pet .walking-pet-avatar{overflow:visible}
