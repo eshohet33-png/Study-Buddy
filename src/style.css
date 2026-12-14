@@ -1079,3 +1079,112 @@ body{
 .color-preview{padding:16px;border-radius:14px;background:rgba(255,255,255,.72);border:1px solid var(--sb-line);}
 .color-preview p{color:inherit!important}
 @media(prefers-reduced-motion:reduce){.walking-pet{animation-duration:60s}.walking-pet-avatar{animation:none}}
+
+
+/* Extra soft plush-toy companion styling and additional pastel background themes */
+body[data-sb-theme="lavender"]{background:linear-gradient(135deg,#e9ddff,#f9e8f5,#f4edff) fixed!important}
+body[data-sb-theme="candy"]{background:linear-gradient(135deg,#ffd9e8,#d9e9ff 55%,#fff0c9) fixed!important}
+body[data-sb-theme="meadow"]{background:linear-gradient(135deg,#d8f3b5,#f9f1c8 55%,#c4e8d2) fixed!important}
+body[data-sb-theme="ocean"]{background:linear-gradient(135deg,#b8f0ee,#6db8dc 55%,#d7f6ff) fixed!important}
+body[data-sb-theme="peach"]{background:linear-gradient(135deg,#ffd8bd,#ffe9c9 55%,#f7c8d9) fixed!important}
+body[data-sb-theme="berry"]{background:linear-gradient(135deg,#ead4ff,#f8d5e8 55%,#d8dcff) fixed!important}
+.plush-companion{isolation:isolate;position:relative;border-radius:43% 43% 39% 39%!important;background:radial-gradient(ellipse at 50% 65%,#fff9ed 0 24%,transparent 25%),radial-gradient(ellipse at 35% 25%,rgba(255,255,255,.95),rgba(255,255,255,.12) 42%),linear-gradient(145deg,#fff8e9,#f5d9bd 70%,#e8c4a7)!important;border:3px solid rgba(255,255,255,.9);box-shadow:inset 0 -7px 0 rgba(176,130,93,.12),inset 0 5px 9px rgba(255,255,255,.9),0 7px 15px rgba(68,55,83,.2)!important;text-shadow:0 2px 1px rgba(105,75,55,.16);}
+.plush-companion:before,.plush-companion:after{content:"";position:absolute;z-index:-1;top:-9%;width:34%;height:37%;border-radius:65% 65% 35% 35%;background:linear-gradient(145deg,#fff9ed,#edc9a8);border:3px solid rgba(255,255,255,.92);box-shadow:inset 0 -4px 0 rgba(176,130,93,.12);}
+.plush-companion:before{left:2%;transform:rotate(-23deg)}
+.plush-companion:after{right:2%;transform:rotate(23deg)}
+.plush-companion.large:before,.plush-companion.large:after{top:-10%;width:34%;height:36%}
+.walking-pet-avatar.plush-companion{animation:plush-waddle .48s ease-in-out infinite alternate}
+@keyframes plush-waddle{from{translate:0 0;rotate:-7deg}to{translate:0 -5px;rotate:7deg}}
+.walking-pet{filter:drop-shadow(0 5px 5px rgba(45,55,80,.12))}
+
+/* December 2026 polish: lighter glass cards and a more natural companion walk */
+.app:not(.auth-only) header,
+.app:not(.auth-only) nav,
+.app:not(.auth-only) main,
+.app:not(.auth-only) .stats div,
+.app:not(.auth-only) .assignment,
+.app:not(.auth-only) .settings-row,
+.app:not(.auth-only) .empty,
+.app:not(.auth-only) .quiz,
+.app:not(.auth-only) .battle,
+.app:not(.auth-only) .boss-card,
+.app:not(.auth-only) .league-current,
+.app:not(.auth-only) .league-list div,
+.app:not(.auth-only) .shop-card,
+.app:not(.auth-only) .day,
+.app:not(.auth-only) .month-item,
+.app:not(.auth-only) .flashcard,
+.app:not(.auth-only) .timer-display,
+.app:not(.auth-only) .appearance-settings,
+.app:not(.auth-only) .pet-customize-section,
+.app:not(.auth-only) .calendar-day-details {
+  background-color: rgba(255,255,255,.30) !important;
+  -webkit-backdrop-filter: blur(16px) saturate(120%);
+  backdrop-filter: blur(16px) saturate(120%);
+  border-color: rgba(255,255,255,.48) !important;
+}
+.app:not(.auth-only) .assignment { background: rgba(255,255,255,.32) !important; }
+.app:not(.auth-only) .stats div,
+.app:not(.auth-only) .shop-card,
+.app:not(.auth-only) .boss-card,
+.app:not(.auth-only) .quiz,
+.app:not(.auth-only) .battle,
+.app:not(.auth-only) .day,
+.app:not(.auth-only) .flashcard,
+.app:not(.auth-only) .timer-display { background: rgba(255,255,255,.34) !important; }
+.app:not(.auth-only) .walking-pet-speech {
+  background: rgba(255,255,255,.70) !important;
+  -webkit-backdrop-filter: blur(14px) saturate(125%);
+  backdrop-filter: blur(14px) saturate(125%);
+  border-color: rgba(255,255,255,.62) !important;
+}
+
+/* A gentle step cycle: small alternating bounce, lean and squash instead of a big wobble. */
+.walking-pet-avatar.plush-companion {
+  transform-origin: 50% 92%;
+  animation: plush-natural-walk .68s ease-in-out infinite !important;
+  will-change: transform;
+}
+.walking-pet { will-change: transform; }
+@keyframes plush-natural-walk {
+  0%, 100% { transform: translateY(0) rotate(-2deg) scaleX(1.015) scaleY(.985); }
+  25% { transform: translateY(-2px) rotate(1deg) scaleX(.99) scaleY(1.025); }
+  50% { transform: translateY(0) rotate(2deg) scaleX(1.015) scaleY(.985); }
+  75% { transform: translateY(-2px) rotate(-1deg) scaleX(.99) scaleY(1.025); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .walking-pet-avatar.plush-companion { animation: none !important; }
+}
+
+
+/* Visible little legs give the plush companion a clear walking gait. */
+.walking-pet-character {
+  position: relative; width: 62px; height: 69px; flex: 0 0 62px;
+}
+.walking-pet-character .walking-pet-avatar {
+  position: absolute; z-index: 2; left: 3px; bottom: 9px;
+}
+.companion-leg {
+  position: absolute; z-index: 1; bottom: 1px; left: 19px;
+  width: 9px; height: 15px; border-radius: 3px 3px 6px 6px;
+  background: linear-gradient(90deg, #c99c78, #f0d2b5 55%, #b98563);
+  box-shadow: inset 0 -2px 0 rgba(100,65,45,.16);
+  transform-origin: 50% 0%;
+}
+.companion-leg-left { animation: companion-step-left .68s ease-in-out infinite; }
+.companion-leg-right { left: 38px; animation: companion-step-right .68s ease-in-out infinite; }
+@keyframes companion-step-left {
+  0%, 100% { transform: rotate(24deg) translateY(-1px); }
+  25% { transform: rotate(-20deg) translateY(1px); }
+  50% { transform: rotate(22deg) translateY(-1px); }
+  75% { transform: rotate(-18deg) translateY(1px); }
+}
+@keyframes companion-step-right {
+  0%, 100% { transform: rotate(-20deg) translateY(1px); }
+  25% { transform: rotate(22deg) translateY(-1px); }
+  50% { transform: rotate(-18deg) translateY(1px); }
+  75% { transform: rotate(20deg) translateY(-1px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .companion-leg { animation: none !important; }
+}
