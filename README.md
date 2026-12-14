@@ -103,3 +103,10 @@ After successful deletion, Study Buddy signs out and returns to the sign-in scre
 
 **Important limitation:** I cannot deploy this function into your private Supabase project from this chat because I do not have access to its dashboard or credentials. The single required action is to deploy the included function using Option A above. No service-role key should ever be shared in chat or added to Vercel.
 - When account deletion succeeds, the app also clears this browser's locally saved Study Buddy assignments, flashcards, coins, themes, and preferences so a new signup starts fresh on this device. This local cleanup affects this browser only; the Edge Function deletes the authenticated Supabase account and cascaded cloud records.
+
+
+## Latest visual and organization updates
+- All coin-shop backgrounds now use photographic image backgrounds and are sorted from lowest to highest coin price.
+- Calendar colors can be customized separately for each class; the selected colors are saved in this browser.
+- The companion now has a visible plush body, arms, and feet, plus rotating encouraging messages while it walks.
+- Flashcard groups remain separated by class name.
