@@ -1072,7 +1072,7 @@ body{
 .pet-walk-setting span{display:flex;flex-direction:column;gap:5px}
 .pet-walk-setting small{color:#77839a;font-size:12px;line-height:1.4}
 .pet-walk-setting input{width:22px;height:22px;accent-color:#8068e8;flex:0 0 auto}
-.walking-pet{position:fixed;z-index:40;left:0;bottom:14px;display:flex;align-items:center;pointer-events:none;animation:sb-companion-stroll 28s linear infinite alternate}
+.walking-pet{position:fixed;z-index:40;left:0;bottom:14px;display:flex;align-items:center;pointer-events:none;animation:sb-companion-stroll 28s linear infinite}
 .walking-pet-avatar{animation:sb-companion-bob .55s ease-in-out infinite alternate}
 @keyframes sb-companion-stroll{from{transform:translateX(12px)}to{transform:translateX(calc(100vw - 92px))}}
 @keyframes sb-companion-bob{from{translate:0 0;rotate:-4deg}to{translate:0 -6px;rotate:4deg}}
@@ -1321,3 +1321,52 @@ body[data-sb-theme="space"] { background-image:linear-gradient(rgba(18,23,45,.28
 .walking-pet-character.quadruped-pet .quad-leg{height:18px;width:7px;bottom:0}
 .walking-pet-character.quadruped-pet .quad-front-left{left:57px}.walking-pet-character.quadruped-pet .quad-front-right{left:68px}.walking-pet-character.quadruped-pet .quad-back-left{left:34px}.walking-pet-character.quadruped-pet .quad-back-right{left:45px}
 .walking-pet-character.quadruped-pet .walking-pet-avatar{overflow:visible}
+
+
+/* Companion refinements: forward-only travel, connected head/torso, and head/neck accessories. */
+.walking-pet{animation-name:sb-companion-stroll-forward!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;animation-direction:normal!important}
+@keyframes sb-companion-stroll-forward{from{transform:translateX(12px)}to{transform:translateX(calc(100vw - 112px))}}
+.plush-neck{position:absolute;z-index:2;left:50%;top:39%;width:25%;height:19%;transform:translateX(-50%);border-radius:35%;background:var(--pet-coat,linear-gradient(135deg,#d8dce5,#929cad));}
+.plush-head{z-index:4!important}
+.plush-body{z-index:2!important}
+.quadruped-pet .plush-neck{left:25%;top:37%;width:24%;height:21%;transform:translateX(-50%);}
+.companion-avatar.large.quadruped-pet .plush-neck{left:26%;top:36%;width:23%;height:22%}
+.walking-pet-character.quadruped-pet .plush-neck{left:26%;top:37%;width:23%;height:20%}
+.biped-pet .plush-neck{display:none}
+/* Hats and decorative accessories sit on the head; glasses sit on the face. */
+.companion-avatar .pet-accessory{left:50%;top:-5px;z-index:7;font-size:26px;transform:translateX(-50%)}
+.companion-avatar.large .pet-accessory{top:-8px;font-size:34px}
+.companion-avatar .pet-accessory.accessory-hat{top:-17px;font-size:34px}
+.companion-avatar.large .pet-accessory.accessory-hat{top:-22px;font-size:42px}
+.companion-avatar .pet-accessory.accessory-glasses{top:27px;font-size:24px}
+.companion-avatar.large .pet-accessory.accessory-glasses{top:34px;font-size:31px}
+.quadruped-pet .pet-accessory{left:22%;top:-5px}
+.quadruped-pet .pet-accessory.accessory-hat{top:-16px}
+.quadruped-pet .pet-accessory.accessory-glasses{top:23px}
+.companion-avatar.large.quadruped-pet .pet-accessory{left:22%;top:-7px}
+.companion-avatar.large.quadruped-pet .pet-accessory.accessory-hat{top:-20px}
+.companion-avatar.large.quadruped-pet .pet-accessory.accessory-glasses{top:31px}
+.walking-pet .companion-avatar .pet-accessory{left:50%;top:-4px;font-size:20px}
+.walking-pet .companion-avatar .pet-accessory.accessory-hat{top:-12px;font-size:25px}
+.walking-pet .companion-avatar .pet-accessory.accessory-glasses{top:16px;font-size:19px}
+.walking-pet .quadruped-pet .pet-accessory{left:22%;top:-4px}
+.walking-pet .quadruped-pet .pet-accessory.accessory-hat{top:-11px}
+.walking-pet .quadruped-pet .pet-accessory.accessory-glasses{top:13px}
+
+/* Companion movement preference: bottom stroll or gentle roaming path. */
+.pet-movement-setting{display:flex;flex-direction:column;gap:7px;margin-top:14px;padding:12px;border:1px solid var(--line,#dfe5f1);border-radius:12px;background:rgba(255,255,255,.72)}
+.pet-movement-setting select{max-width:340px;padding:9px 11px;border:1px solid #cbd4e5;border-radius:9px;background:#fff;color:#29324a;font:inherit}
+.pet-movement-setting small{color:#69758c;line-height:1.4}
+.walking-pet.bottom-mode{animation-name:sb-companion-stroll-forward!important;animation-duration:28s!important;animation-timing-function:linear!important;animation-iteration-count:infinite!important;animation-direction:normal!important}
+.walking-pet.roam-mode{animation-name:sb-companion-roam!important;animation-duration:46s!important;animation-timing-function:ease-in-out!important;animation-iteration-count:infinite!important;animation-direction:normal!important}
+@keyframes sb-companion-roam{
+  0%{transform:translate3d(12px,0,0)}
+  15%{transform:translate3d(calc(25vw - 25px),-22vh,0)}
+  31%{transform:translate3d(calc(52vw - 50px),-48vh,0)}
+  47%{transform:translate3d(calc(78vw - 80px),-30vh,0)}
+  63%{transform:translate3d(calc(100vw - 112px),-8vh,0)}
+  79%{transform:translate3d(calc(62vw - 55px),-56vh,0)}
+  91%{transform:translate3d(calc(28vw - 25px),-34vh,0)}
+  100%{transform:translate3d(12px,0,0)}
+}
+@media(prefers-reduced-motion:reduce){.walking-pet.roam-mode{animation-duration:90s!important}}
