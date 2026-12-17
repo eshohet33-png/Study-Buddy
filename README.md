@@ -122,3 +122,10 @@ The app's general coin balance, purchases, and other rewards are still stored lo
 This version adds clickable class cards, class assignment views, teacher student rosters, and a remove-from-class action. It also adds Liquid Glass tint strength and Solid Bubbles background palettes (Light, Dark, Dark with green, Dark with blue). These appearance preferences are saved in the current browser.
 
 Before using the teacher roster and remove-student controls, run `supabase-class-roster-and-removal.sql` once in the Supabase SQL Editor. This is an additive policy migration; it does not delete accounts or existing assignments. Do not paste `src/main.jsx` into the SQL Editor.
+
+
+## Teacher class assignments: individual or multi-student work
+
+The teacher Classes area now opens a class assignments page with two actions: **View Students** and **Assign Work to Selected Students**. Teachers can select one or multiple students and post an assignment only to those selected accounts. The student view is restricted by Supabase row-level security so classmates do not receive or see targeted work.
+
+Before deploying this version, run `supabase-teacher-individual-assignments.sql` once in the Supabase SQL Editor. This is an additive migration: it adds a nullable `student_id` to assignments (null means whole-class work), updates assignment visibility and completion rules, and keeps the teacher roster/removal policy. Do not paste `src/main.jsx` or any React code into the SQL Editor.
