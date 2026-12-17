@@ -110,3 +110,9 @@ After successful deletion, Study Buddy signs out and returns to the sign-in scre
 - Calendar colors can be customized separately for each class; the selected colors are saved in this browser.
 - The companion now has a visible plush body, arms, and feet, plus rotating encouraging messages while it walks.
 - Flashcard groups remain separated by class name.
+
+## Secure special game reward (optional additive Supabase edit)
+
+To enable the 1,000-coin reward for the approved account, open Supabase → SQL Editor and run `supabase-special-game-reward.sql` once. This is an additive migration: it does not delete or reset existing accounts, classes, assignments, or profile data. The app starts a server-side game session and asks Supabase to finish it; Supabase checks the signed-in account email, prevents reuse of a session, and records the reward on the session. A session must be open for at least 30 seconds before it can be completed.
+
+The app's general coin balance, purchases, and other rewards are still stored locally in the browser in this version. The special reward authorization and session record are checked/stored by Supabase, but this migration does not yet move the entire shop balance and every coin transaction into the database. No password is stored by this SQL migration.
