@@ -1597,3 +1597,17 @@ body[data-sb-theme] {
 .student-roster-row { align-items:center; }
 .student-roster-row .danger-button { flex:0 0 auto; }
 .class-open-button:focus-visible { outline:2px solid #7764d8; outline-offset:3px; border-radius:10px; }
+
+/* Teacher class assignment pages */
+.teacher-back{margin:0 0 18px;display:inline-flex;align-items:center;gap:8px}
+.teacher-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:22px 0 30px}
+.teacher-action-card{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:10px;min-height:170px;padding:22px;border:1px solid var(--sb-border,rgba(90,105,140,.2));border-radius:18px;background:var(--sb-card,rgba(255,255,255,.94));color:var(--sb-text-color,#29324a);cursor:pointer;box-shadow:0 5px 18px rgba(25,35,60,.07);transition:transform .15s ease,box-shadow .15s ease}
+.teacher-action-card:hover{transform:translateY(-2px);box-shadow:0 9px 24px rgba(25,35,60,.12)}
+.teacher-action-card strong{font-size:1.08rem}.teacher-action-card small{line-height:1.5;opacity:.78}.teacher-action-icon{font-size:1.8rem}
+.student-select-toolbar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:18px 0 10px}
+.student-select-toolbar strong{margin-right:auto}
+.student-select-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.student-select-row{display:flex;align-items:center;gap:10px;padding:13px 15px;border:1px solid var(--sb-border,rgba(90,105,140,.2));border-radius:12px;background:var(--sb-card,rgba(255,255,255,.94));cursor:pointer}
+.student-select-row input{width:18px;height:18px;accent-color:#7561d8}
+.individual-assignment-form{max-width:680px;margin-top:20px}
+@media(max-width:650px){.teacher-action-grid,.student-select-list{grid-template-columns:1fr}.teacher-action-card{min-height:135px}}
