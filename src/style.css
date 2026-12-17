@@ -1527,3 +1527,73 @@ body[data-sb-theme] {
 .walking-pet-character.quadruped-pet .walking-pet-avatar .pet-accessory.accessory-glasses { top:12px!important; font-size:19px!important; }
 .walking-pet .companion-avatar:not(.quadruped-pet) .pet-accessory.accessory-hat { top:-9px!important; font-size:25px!important; }
 .walking-pet .companion-avatar:not(.quadruped-pet) .pet-accessory.accessory-glasses { top:15px!important; font-size:19px!important; }
+
+/* User-selectable bubble appearance: glass tint or fully solid themes. */
+.app.bubble-glass header,
+.app.bubble-glass nav,
+.app.bubble-glass main,
+.app.bubble-glass .stats div,
+.app.bubble-glass .assignment,
+.app.bubble-glass .settings-row,
+.app.bubble-glass .empty,
+.app.bubble-glass .quiz,
+.app.bubble-glass .battle,
+.app.bubble-glass .boss-card,
+.app.bubble-glass .league-current,
+.app.bubble-glass .league-list div,
+.app.bubble-glass .shop-card,
+.app.bubble-glass .day,
+.app.bubble-glass .month-item,
+.app.bubble-glass .flashcard,
+.app.bubble-glass .timer-display,
+.app.bubble-glass .appearance-settings,
+.app.bubble-glass .class-assignment-panel,
+.app.bubble-glass .bubble-preview {
+  background-color: rgba(255,255,255,calc(.18 + var(--sb-glass-tint, .35) * .72)) !important;
+  background-image: none;
+  -webkit-backdrop-filter: blur(14px) saturate(115%);
+  backdrop-filter: blur(14px) saturate(115%);
+  border-color: rgba(255,255,255,.78);
+}
+.app.bubble-solid header,
+.app.bubble-solid nav,
+.app.bubble-solid main,
+.app.bubble-solid .stats div,
+.app.bubble-solid .assignment,
+.app.bubble-solid .settings-row,
+.app.bubble-solid .empty,
+.app.bubble-solid .quiz,
+.app.bubble-solid .battle,
+.app.bubble-solid .boss-card,
+.app.bubble-solid .league-current,
+.app.bubble-solid .league-list div,
+.app.bubble-solid .shop-card,
+.app.bubble-solid .day,
+.app.bubble-solid .month-item,
+.app.bubble-solid .flashcard,
+.app.bubble-solid .timer-display,
+.app.bubble-solid .appearance-settings,
+.app.bubble-solid .class-assignment-panel,
+.app.bubble-solid .bubble-preview {
+  background-image: none !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  opacity: 1;
+}
+.app.bubble-solid.palette-light { --sb-text-color:#29324a; background:#edf2fa; }
+.app.bubble-solid.palette-light :is(header,nav,main,.stats div,.assignment,.settings-row,.empty,.quiz,.battle,.boss-card,.league-current,.league-list div,.shop-card,.day,.month-item,.flashcard,.timer-display,.appearance-settings,.class-assignment-panel,.bubble-preview) { background:#fff !important; border-color:#dce3ef !important; }
+.app.bubble-solid.palette-dark { --sb-text-color:#edf2f8; background:#171c27; }
+.app.bubble-solid.palette-dark :is(header,nav,main,.stats div,.assignment,.settings-row,.empty,.quiz,.battle,.boss-card,.league-current,.league-list div,.shop-card,.day,.month-item,.flashcard,.timer-display,.appearance-settings,.class-assignment-panel,.bubble-preview) { background:#252d3b !important; border-color:#414c5e !important; }
+.app.bubble-solid.palette-green { --sb-text-color:#e9f7ee; background:#10271e; }
+.app.bubble-solid.palette-green :is(header,nav,main,.stats div,.assignment,.settings-row,.empty,.quiz,.battle,.boss-card,.league-current,.league-list div,.shop-card,.day,.month-item,.flashcard,.timer-display,.appearance-settings,.class-assignment-panel,.bubble-preview) { background:#1d3a2c !important; border-color:#426b51 !important; }
+.app.bubble-solid.palette-blue { --sb-text-color:#eaf2ff; background:#101f36; }
+.app.bubble-solid.palette-blue :is(header,nav,main,.stats div,.assignment,.settings-row,.empty,.quiz,.battle,.boss-card,.league-current,.league-list div,.shop-card,.day,.month-item,.flashcard,.timer-display,.appearance-settings,.class-assignment-panel,.bubble-preview) { background:#1c3150 !important; border-color:#405d84 !important; }
+.app.bubble-solid.palette-dark :is(.muted,.assignment-info p,.assignment-info small,.section-head p),
+.app.bubble-solid.palette-green :is(.muted,.assignment-info p,.assignment-info small,.section-head p),
+.app.bubble-solid.palette-blue :is(.muted,.assignment-info p,.assignment-info small,.section-head p) { color:var(--sb-text-color) !important; opacity:.82; }
+.range-setting { display:flex; flex-direction:column; gap:8px; }
+.range-setting input[type="range"] { width:100%; accent-color:#7764d8; }
+.bubble-preview { border:1px solid var(--sb-line,#dce3ef); border-radius:14px; padding:18px; margin-top:8px; }
+.student-roster-row { align-items:center; }
+.student-roster-row .danger-button { flex:0 0 auto; }
+.class-open-button:focus-visible { outline:2px solid #7764d8; outline-offset:3px; border-radius:10px; }
