@@ -116,3 +116,9 @@ After successful deletion, Study Buddy signs out and returns to the sign-in scre
 To enable the 1,000-coin reward for the approved account, open Supabase → SQL Editor and run `supabase-special-game-reward.sql` once. This is an additive migration: it does not delete or reset existing accounts, classes, assignments, or profile data. The app starts a server-side game session and asks Supabase to finish it; Supabase checks the signed-in account email, prevents reuse of a session, and records the reward on the session. A session must be open for at least 30 seconds before it can be completed.
 
 The app's general coin balance, purchases, and other rewards are still stored locally in the browser in this version. The special reward authorization and session record are checked/stored by Supabase, but this migration does not yet move the entire shop balance and every coin transaction into the database. No password is stored by this SQL migration.
+
+## Class roster and appearance update
+
+This version adds clickable class cards, class assignment views, teacher student rosters, and a remove-from-class action. It also adds Liquid Glass tint strength and Solid Bubbles background palettes (Light, Dark, Dark with green, Dark with blue). These appearance preferences are saved in the current browser.
+
+Before using the teacher roster and remove-student controls, run `supabase-class-roster-and-removal.sql` once in the Supabase SQL Editor. This is an additive policy migration; it does not delete accounts or existing assignments. Do not paste `src/main.jsx` into the SQL Editor.
