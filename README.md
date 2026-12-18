@@ -135,3 +135,7 @@ Before deploying this version, run `supabase-teacher-individual-assignments.sql`
 - After a successful sign-in, Study Buddy shows a role-specific getting-started summary for students or teachers.
 - Teachers who open a class from the Classes page now land directly on that class roster. The Back button returns to the class overview, where assignment tools remain available.
 - These are frontend changes; no new Supabase SQL is required for this update. Existing class roster permissions and database policies still need to be correctly installed for teacher roster data to load.
+
+## Class discussions (new)
+
+This update adds student-to-teacher class comments and teacher replies. Teachers can enable or disable new student comments separately for each class; existing messages remain visible. To enable the feature, run `supabase-class-discussion.sql` once in the Supabase SQL Editor. The same migration is also included at `supabase/class-discussion.sql`. Then deploy the updated project files to Vercel. The migration adds a `comments_enabled` column and a `class_comments` table with row-level security; it does not remove existing classes, students, assignments, or messages.
