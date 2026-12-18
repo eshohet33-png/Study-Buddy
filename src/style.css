@@ -1702,3 +1702,48 @@ body[data-sb-theme] {
   .app .teacher-action-card, .app .day, .app .month-item,
   .app .league-list > div { transition: none !important; }
 }
+
+/* Make the login-page "What is Study Buddy?" button inviting and discoverable. */
+.login-about-button{
+  position:relative;
+  isolation:isolate;
+  transition:background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease,transform .2s ease;
+}
+.login-about-button:hover,
+.login-about-button:focus-visible{
+  background:linear-gradient(110deg,#6d5dfc,#16b8a6) !important;
+  color:#fff !important;
+  border-color:transparent !important;
+  box-shadow:0 8px 22px rgba(86,91,220,.32),0 0 0 3px rgba(109,93,252,.14);
+  transform:translateY(-3px) scale(1.025);
+}
+.login-about-button::after{
+  content:'Click here to find out';
+  position:absolute;
+  left:50%;
+  bottom:calc(100% + 10px);
+  transform:translate(-50%,5px);
+  padding:7px 11px;
+  border-radius:9px;
+  background:#20243a;
+  color:#fff;
+  font-size:12px;
+  font-weight:700;
+  line-height:1.2;
+  white-space:nowrap;
+  box-shadow:0 5px 16px rgba(0,0,0,.2);
+  opacity:0;
+  visibility:hidden;
+  pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease,visibility .18s ease;
+  z-index:5;
+}
+.login-about-button:hover::after,
+.login-about-button:focus-visible::after{
+  opacity:1;
+  visibility:visible;
+  transform:translate(-50%,0);
+}
+@media (prefers-reduced-motion:reduce){
+  .login-about-button,.login-about-button::after{transition:none;}
+}
