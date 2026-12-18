@@ -1622,3 +1622,11 @@ body[data-sb-theme] {
 .welcome-card ul{margin:0;padding-left:22px;color:#56647a;line-height:1.65;font-size:14px}
 .welcome-start{width:100%;margin-top:24px;padding:13px}
 @media(max-width:560px){.welcome-card{padding:22px 18px;border-radius:17px}.welcome-card h2{font-size:22px}}
+
+/* Login introduction and signed-in greeting */
+.hello-user{font-weight:750;font-size:14px;white-space:nowrap;padding:8px 12px;border-radius:999px;background:rgba(255,255,255,.72);border:1px solid rgba(255,255,255,.55);}
+.login-about-button{margin:0 0 14px;}
+.login-intro-card{width:min(650px,100%);}
+.login-intro-card .login-intro-footnote{font-size:13px;line-height:1.55;color:#64748b;margin:16px 0;}
+.login-intro-card .welcome-start{width:100%;margin-top:8px;}
+@media(max-width:560px){.hello-user{font-size:12px;padding:6px 9px;}}
