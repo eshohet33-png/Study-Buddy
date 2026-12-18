@@ -1637,3 +1637,68 @@ body[data-sb-theme] {
 /* Private class discussion student selector */
 .student-select-list button.student-select-row{width:100%;text-align:left;cursor:pointer;border:1px solid var(--sb-border,rgba(80,90,120,.18));background:rgba(255,255,255,.78);padding:13px 15px;border-radius:13px;color:inherit;font:inherit}
 .student-select-list button.student-select-row.selected{border-color:var(--accent,#6476d8);box-shadow:0 0 0 2px rgba(100,118,216,.16)}
+
+/* Study Buddy: stronger, clearer hover and keyboard-focus feedback */
+@media (hover: hover) and (pointer: fine) {
+  .app button:not(:disabled),
+  .app a,
+  .app [role="button"],
+  .app .assignment,
+  .app .boss-card,
+  .app .shop-card,
+  .app .stats > div,
+  .app .teacher-action-card,
+  .app .day,
+  .app .month-item,
+  .app .league-list > div {
+    transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease,
+      background-color .18s ease, color .18s ease, filter .18s ease;
+  }
+  .app button:not(:disabled):hover,
+  .app a:hover,
+  .app [role="button"]:hover {
+    filter: brightness(.96) saturate(1.18);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 32%, transparent),
+      0 9px 22px rgba(32, 53, 91, .18);
+    transform: translateY(-3px) scale(1.015);
+  }
+  .app nav button:not(:disabled):hover {
+    background: color-mix(in srgb, var(--accent) 16%, white);
+    color: var(--accent);
+    border-radius: 9px 9px 4px 4px;
+  }
+  .app .assignment:hover,
+  .app .boss-card:hover,
+  .app .shop-card:hover,
+  .app .stats > div:hover,
+  .app .teacher-action-card:hover,
+  .app .day:hover,
+  .app .month-item:hover,
+  .app .league-list > div:hover {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 22%, transparent),
+      0 13px 28px rgba(32, 53, 91, .16);
+    transform: translateY(-4px);
+  }
+  .app .primary:hover:not(:disabled) {
+    filter: brightness(1.1) saturate(1.15);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 24%, transparent),
+      0 12px 25px color-mix(in srgb, var(--accent) 35%, transparent);
+  }
+}
+.app button:focus-visible,
+.app a:focus-visible,
+.app input:focus-visible,
+.app select:focus-visible,
+.app textarea:focus-visible,
+.app [role="button"]:focus-visible {
+  outline: 3px solid color-mix(in srgb, var(--accent) 75%, #ffffff);
+  outline-offset: 3px;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent);
+}
+@media (prefers-reduced-motion: reduce) {
+  .app button, .app a, .app [role="button"], .app .assignment,
+  .app .boss-card, .app .shop-card, .app .stats > div,
+  .app .teacher-action-card, .app .day, .app .month-item,
+  .app .league-list > div { transition: none !important; }
+}
