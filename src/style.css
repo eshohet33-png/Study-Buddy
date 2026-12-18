@@ -1611,3 +1611,14 @@ body[data-sb-theme] {
 .student-select-row input{width:18px;height:18px;accent-color:#7561d8}
 .individual-assignment-form{max-width:680px;margin-top:20px}
 @media(max-width:650px){.teacher-action-grid,.student-select-list{grid-template-columns:1fr}.teacher-action-card{min-height:135px}}
+
+/* First sign-in welcome and getting-started guide */
+.welcome-overlay{position:fixed;inset:0;z-index:30;background:rgba(17,27,45,.62);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto}
+.welcome-card{width:min(620px,100%);max-height:min(88vh,900px);overflow-y:auto;background:#fff;color:#29324a;border:1px solid rgba(255,255,255,.8);border-radius:22px;padding:30px;box-shadow:0 24px 80px rgba(0,0,0,.28)}
+.welcome-mark{width:48px;height:48px;border-radius:15px;background:#eef2ff;color:#6556c8;display:grid;place-items:center;font-size:27px;margin-bottom:12px}
+.welcome-card h2{font-size:25px;margin:0 0 8px;color:#29324a}
+.welcome-intro{color:#68758a;line-height:1.55;margin:0 0 20px}
+.welcome-card h3{font-size:15px;margin:18px 0 7px;color:#36445b}
+.welcome-card ul{margin:0;padding-left:22px;color:#56647a;line-height:1.65;font-size:14px}
+.welcome-start{width:100%;margin-top:24px;padding:13px}
+@media(max-width:560px){.welcome-card{padding:22px 18px;border-radius:17px}.welcome-card h2{font-size:22px}}
