@@ -129,3 +129,9 @@ Before using the teacher roster and remove-student controls, run `supabase-class
 The teacher Classes area now opens a class assignments page with two actions: **View Students** and **Assign Work to Selected Students**. Teachers can select one or multiple students and post an assignment only to those selected accounts. The student view is restricted by Supabase row-level security so classmates do not receive or see targeted work.
 
 Before deploying this version, run `supabase-teacher-individual-assignments.sql` once in the Supabase SQL Editor. This is an additive migration: it adds a nullable `student_id` to assignments (null means whole-class work), updates assignment visibility and completion rules, and keeps the teacher roster/removal policy. Do not paste `src/main.jsx` or any React code into the SQL Editor.
+
+
+## Welcome guide and class roster update
+- After a successful sign-in, Study Buddy shows a role-specific getting-started summary for students or teachers.
+- Teachers who open a class from the Classes page now land directly on that class roster. The Back button returns to the class overview, where assignment tools remain available.
+- These are frontend changes; no new Supabase SQL is required for this update. Existing class roster permissions and database policies still need to be correctly installed for teacher roster data to load.
